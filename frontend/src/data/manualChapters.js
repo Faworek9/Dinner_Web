@@ -6,40 +6,60 @@ export const MANUAL_CHAPTERS = [
     shortTitle: "Ekran główny",
     category: "Podstawy",
     iconName: "LayoutDashboard",
-    description: "Wszystko pod ręką w jednym, przejrzystym oknie – alfabetyczna lista uczniów i pracowników, statusy dofinansowań, kalendarz posiłków oraz automatyczne podsumowania finansowe.",
-    content: `Ekran główny programu **Dinner App** został zaprojektowany tak, aby cała codzienna praca stołówki odbywała się w jednym, czytelnym oknie:
+    description: "Układ głównego okna programu, poruszanie się po liście osób, przełączanie widoków oraz zasady działania tabeli miesięcznej.",
+    content: `### Układ okna programu
+Cała praca w **Dinner App** odbywa się w jednym oknie podzielonym na trzy części: panel listy osób po lewej stronie, pasek narzędzi u góry oraz główny obszar tabeli na środku.
 
-### 1. Lewy panel boczny – Lista uczniów i pracowników
-- **Alfabetyczna lista**: Uporządkowana według polskich reguł językowych (pełne wsparcie dla liter Ą, Ć, Ę, Ł, Ń, Ó, Ś, Ź, Ż).
-- **Automatyczne awatary**: Przy każdym nazwisku program wyświetla czytelną plakietkę z inicjałami osoby, co ułatwia szybkie odszukanie ucznia wzrokiem.
-- **Wyszukiwarka na żywo**: Pole wyszukiwania filtruje listę w czasie rzeczywistym podczas wpisywania tekstu (obsługuje polskie znaki diakrytyczne), a przycisk \`×\` pozwala błyskawicznie wyczyścić filtr.
-- **Statusy i oznaczenia dofinansowań posiłków**:
-  - 🟢 **[SFCH]** – uczeń objęty dofinansowaniem fundacji lub stowarzyszenia (jasnozielone tło kafelka).
-  - 🟠 **[MOPS]** – uczeń objęty wsparciem opieki społecznej (jasnopomarańczowe tło kafelka).
-  - 🔵 **[PRACOWNIK]** – pracownik / nauczyciel korzystający ze stołówki (jasnoniebieskie tło kafelka).
-- **Błyskawiczne dodawanie osób i inteligentne czyszczenie filtru**: Rozwijany formularz nad listą pozwala dopisać nowego ucznia i zatwierdzić go klawiszem \`Enter\` bez przechodzenia do osobnych ekranów. Jeśli w trakcie dodawania aktywne było wyszukiwanie, a nowa osoba nie spełnia jego kryteriów, filtr zostaje automatycznie wyczyszczony, a nowo dodany uczeń od razu staje się zaznaczony.
+#### Lewy panel – lista osób i wyszukiwarka
+- **Lista alfabetyczna**: Wszystkie osoby są automatycznie ułożone według polskiego alfabetu (z uwzględnieniem liter Ą, Ć, Ę, Ł, Ń, Ó, Ś, Ź, Ż).
+- **Inicjały i kolorowe oznaczenia**: Przy każdej osobie widać kółko z inicjałami. Osoby z dofinansowaniem lub pracownicy mają dodatkowo kolorowe tło i plakietkę (\`SFCH\`, \`MOPS\`, \`PRACOWNIK\`).
+- **Wyszukiwarka na żywo**: Wpisanie fragmentu nazwiska lub imienia od razu zawęża listę. Nad listą pojawia się licznik znalezionych osób oraz przycisk \`✕\` do wyczyszczenia filtra.
+- **Szybkie dodawanie osoby**: Rozwijany formularz **„+ Dodaj nową osobę”** pozwala dopisać nowego ucznia (wystarczy wpisać nazwisko i imię i nacisnąć \`Enter\`). Jeśli w tym czasie było włączone wyszukiwanie i nowa osoba do niego nie pasuje, program sam wyczyści wyszukiwarkę i zaznaczy dodaną osobę.
+- **Przyciski górne w panelu**: Nad listą znajdziesz przyciski **Importuj .xlsx**, **Ustawienia** oraz przycisk **Dane zbiorcze** (zapotrzebowanie dla całej szkoły).
 
-### 2. Górny pasek narzędzi i płynna nawigacja
-- **Wybór miesiąca**: Szybkie przełączanie między miesiącami roku szkolnego.
-- **Przyciski akcji**: Szybki dostęp do kluczowych modułów (*Zmień dane*, *Eksport danych*, *Wyślij e-mail*).
-- **Płynna nawigacja bez sięgania po myszkę**: Przyciski **„Poprzedni uczeń”** oraz **„Następny uczeń”** na pasku górnym pozwalają przeglądać kolejne osoby jedna po drugiej.
-- **Rozwijany przycisk „Dane zbiorcze”**: Umieszczony w prawym górnym rogu przycisk umożliwia jednym kliknięciem przełączenie widoku na zapotrzebowanie całej szkoły (*Dane zbiorcze (wszyscy)*) lub przefiltrowanie tabeli według wybranej diety żywieniowej.
+#### Górny pasek narzędzi
+- **Wybór miesiąca**: Strzałki \`◀\` i \`▶\` oraz rozwijana lista pozwalają przełączać się między miesiącami.
+- **Otwieranie profilu osoby**: Kliknięcie awatara lub nazwiska wybranej osoby na górnym pasku otwiera jej kartę danych (telefon, e-mail, klasa, status, dieta).
+- **Przyciski operacji**: W zależności od aktywnego widoku na pasku dostępne są przyciski **Zmień dane**, **Zmień dane po klasach**, **Eksport danych**, **Wyślij e-mail** (lub **Wyślij e-mail seryjnie**) oraz wybór **filtru diety**.
 
-### 3. Ergonomiczna tabela miesięczna i automatyczny zapis
-- **Dni robocze miesiąca**: Tabela obejmuje wszystkie dni nauki szkolnej (od poniedziałku do piątku).
-- **Pionowe linie tygodni**: Wyraźne pionowe linie oddzielające poszczególne tygodnie (po każdym piątku) ułatwiają orientację w kalendarzu.
-- **Przypięte kolumny boczne**: Podczas przewijania dni w prawo nazwy wierszy po lewej stronie oraz podsumowanie **„Razem”** po prawej stronie zawsze pozostają widoczne na ekranie.
-- **Niezależna ewidencja Zupy i Drugiego dania**: Każdy posiłek podzielony jest na dwa osobne elementy z własną stawką cenową.
-- **Automatyczny, natychmiastowy zapis w tle**: Każda zmiana komórki w tabeli ewidencji (zarówno posiłku planowanego, jak i odwołanego) jest od razu utrwalana w bazie danych – bez konieczności ręcznego klikania jakichkolwiek przycisków zapisu.
-- **Przycisk „Zobacz historię zmian”**: Umieszczony bezpośrednio pod tabelą ewidencji pozwala w każdej chwili otworzyć szczegółowy rejestr korekt planu posiłków dokonanych w danym miesiącu.
+#### Przełączanie widoków
+Program nie używa osobnych kart jak przeglądarka internetowa – w jednym momencie otwarty jest jeden z czterech widoków:
 
-### 4. Cykl posiłków i czytelny kod kolorystyczny
-- 🔵 **Niebieski (Planowane)**: deklaracja zapotrzebowania na posiłek (wprowadzona na stałe, z grafiku lub ręcznie).
-- 🔴 **Czerwony (Odwołane)**: zgłoszone nieobecności dziecka (np. choroba, wyjazd).
-- 🟢 **Zielony (Wykonane / Do zapłaty)**: posiłki faktycznie zjedzone i podlegające opłacie (\`Planowane minus Odwołane\`).
-- 🟡 **Żółty**: dni wolne od szkoły (święta państwowe, ferie, dni dyrektorskie).
+| Widok | Jak go otworzyć | Do czego służy |
+|---|---|---|
+| **Ewidencja osoby** | Kliknij osobę na liście po lewej | Podgląd i edycja obiadów wybranego ucznia lub pracownika |
+| **Dane zbiorcze** | Kliknij **Dane zbiorcze** w lewym panelu | Zapotrzebowanie całej szkoły (lub wybranej diety) dla kuchni |
+| **Profil osoby** | Kliknij nazwisko lub inicjały na górnym pasku | Edycja klasy, telefonów, adresu e-mail, statusu i diety |
+| **Ustawienia** | Kliknij ikonę koła zębatego w lewym panelu | Cennik, konto bankowe, poczta e-mail, dni wolne, baza danych |
 
-> **Wbudowane zabezpieczenia logiczne**: Nie można odwołać posiłku, który nie był wcześniej zaplanowany (pole odwołania jest wtedy zablokowane i wyszarzone), a wycofanie posiłku z planu automatycznie usuwa powiązane z nim odwołanie w danym dniu.`,
+> 💡 Jeśli baza programu jest jeszcze pusta (np. przy pierwszym uruchomieniu), program automatycznie otwiera widok **Dane zbiorcze**.
+
+### Tabela miesięczna obiadów
+Tabela obejmuje wyłącznie **dni robocze** (od poniedziałku do piątku) – soboty i niedziele nie zajmują miejsca na ekranie.
+
+#### Zupa i drugie danie
+Każdy dzień w tabeli jest podzielony na dwie osobne kolumny: **zupa** oraz **II danie**. Każdy z tych posiłków ma własną cenę ustawianą w Ustawieniach. W jednej komórce można wpisać wyłącznie \`0\` (brak posiłku) albo \`1\` (posiłek wybrany).
+
+- Po każdym piątku znajduje się wyraźna pionowa linia oddzielająca tygodnie.
+- Nazwy wierszy po lewej stronie oraz podsumowanie **Razem** po prawej są **przypięte** – podczas przewijania miesiąca w bok zawsze pozostają widoczne.
+
+#### Kolory i stany posiłków
+| Wiersz / Kolor | Znaczenie | Czy można edytować? |
+|---|---|---|
+| 🔵 **Planowane** (niebieski) | Posiłki zadeklarowane przez rodzica na dany dzień | Tak (wpisujesz \`1\` lub \`0\`) |
+| 🔴 **Odwołane** (czerwony) | Zgłoszone nieobecności (np. choroba, wyjazd) | Tak (tylko tam, gdzie jest plan) |
+| 🟢 **Wykonane** (zielony) | Posiłki faktycznie zjedzone i **kwota do zapłaty** | Nie – liczy się automatycznie (\`Planowane − Odwołane\`) |
+| 🟡 **Dzień wolny** (żółty) | Święto, ferie lub dzień dyrektorski z Ustawień | Nie – dzień zablokowany (\`0 zł\`) |
+
+#### Wbudowane zabezpieczenia
+- Nie można wpisać odwołania w dniu, w którym posiłek nie był zaplanowany – pole odwołania jest wtedy wyszarzone i zablokowane.
+- Usunięcie posiłku z wiersza **Planowane** automatycznie usuwa powiązane z nim odwołanie w tym samym dniu.
+- Wiersza **Wykonane** nie da się ręcznie zmienić, dzięki czemu kwota do zapłaty w kolumnie **Razem** zawsze zgadza się z liczbą posiłków.
+
+### Zapisywanie zmian i szybkie przechodzenie między osobami
+- **Automatyczny zapis**: Każda zmiana w tabeli ewidencji zapisuje się od razu – nie trzeba klikać żadnego przycisku „Zapisz”. Natychmiast przeliczają się także kwoty i tabela zbiorcza dla kuchni.
+- **Przyciski „Poprzednia osoba” i „Następna osoba”**: Pozwalają szybko przeglądać kolejne osoby z listy bez szukania ich myszką w lewym panelu. Jeśli wpisano tekst w wyszukiwarce, przyciski przechodzą wyłącznie po odfiltrowanych osobach.
+- **Przycisk „Zobacz historię zmian”**: Znajduje się bezpośrednio pod tabelą i otwiera listę zmian planu posiłków wprowadzonych w danym miesiącu.`,
     screenshots: [
       {
         src: "/screenshots/Zrzut ekranu 2026-09-21 113522.png",
@@ -47,62 +67,92 @@ export const MANUAL_CHAPTERS = [
       }
     ],
     steps: [
-      "Wybierz interesujący Cię miesiąc strzałkami przy polu wyboru daty na górnym pasku.",
-      "Odszukaj ucznia lub pracownika na liście po lewej stronie albo wpisz nazwisko w wyszukiwarce na żywo.",
-      "Sprawdź lub edytuj wiersze: Planowane, Odwołane oraz Wykonane dla zupy i drugiego dania – każda zmiana zapisuje się automatycznie w tle.",
-      "Użyj przycisków „Poprzedni uczeń” / „Następny uczeń”, aby wygodnie przejść do kolejnej osoby bez sięgania po myszkę."
+      "Wybierz miesiąc na górnym pasku za pomocą strzałek ◀ / ▶ lub listy rozwijanej.",
+      "Kliknij ucznia na liście po lewej stronie (możesz szybciej znaleźć go, wpisując nazwisko w wyszukiwarce).",
+      "Wprowadź lub sprawdź wartości w wierszach Planowane i Odwołane dla zupy i drugiego dania – zmiany zapisują się automatycznie.",
+      "Aby otworzyć dane kontaktowe osoby, kliknij jej nazwisko lub inicjały na górnym pasku. Aby przejść do kolejnej osoby, użyj przycisków „Poprzednia osoba” / „Następna osoba”."
     ],
     faq: [
       {
-        q: "Czy po zmianie komórki w tabeli muszę klikać przycisk zapisu?",
-        a: "Nie! Każda zmiana w tabeli ewidencji (zarówno w wierszu Planowane, jak i Odwołane) jest automatycznie i natychmiastowo zapisywana w bazie danych w tle."
+        q: "Czy po zmianie komórki w tabeli trzeba klikać przycisk zapisu?",
+        a: "Nie. Każda zmiana w wierszu Planowane oraz Odwołane jest zapisywana od razu i automatycznie przelicza wszystkie sumy."
       },
       {
-        q: "Co oznaczają kolorowe kwoty w kolumnie „Razem” po prawej stronie?",
-        a: "Niebieska kwota to łączna wartość posiłków zaplanowanych na dany miesiąc, czerwona to suma odpisów za zgłoszone nieobecności, a zielona to ostateczna kwota do zapłaty (posiłki wykonane)."
+        q: "Co oznaczają trzy kolorowe kwoty w kolumnie „Razem” po prawej stronie?",
+        a: "Niebieska kwota to wartość posiłków zaplanowanych, czerwona to suma odpisów za odwołania, a zielona to ostateczna kwota do zapłaty (posiłki wykonane)."
       },
       {
-        q: "Co się stanie, gdy dodam nowego ucznia podczas aktywnego wyszukiwania na liście?",
-        a: "Jeśli nowo dodana osoba nie pasuje do wpisanego wcześniej tekstu w wyszukiwarce, program inteligentnie wyczyści filtr wyszukiwania i od razu zaznaczy nowego ucznia na liście."
+        q: "Dlaczego nie mogę wpisać liczby w wierszu „Odwołane” albo „Wykonane”?",
+        a: "Pole w wierszu „Odwołane” jest zablokowane, jeśli w danym dniu uczeń nie ma zaplanowanego posiłku. Wiersz „Wykonane” jest zawsze wyliczany przez program (Planowane minus Odwołane), żeby uniknąć błędów rachunkowych."
+      },
+      {
+        q: "Dlaczego po dodaniu nowego ucznia wyszukiwarka sama się wyczyściła?",
+        a: "Jeśli w polu wyszukiwania był wpisany tekst, do którego nowa osoba nie pasuje, program automatycznie czyści filtr i od razu zaznacza dodaną osobę, żeby nie trzeba było jej szukać."
       }
     ]
   },
   {
     id: "baza-uczniow-kartoteki",
     number: "02",
-    title: "Baza uczniów, statusy i diety żywieniowe",
-    shortTitle: "Baza uczniów i diety",
-    category: "Dane i uczniowie",
+    title: "Kartoteka osób, statusy i diety",
+    shortTitle: "Kartoteka i diety",
+    category: "Uczniowie i dane",
     iconName: "Database",
-    description: "Ergonomiczna kartoteka osobowa, szybka edycja seryjna, statusy dofinansowań (SFCH, MOPS, Pracownik) oraz bezpieczna ewidencja diet żywieniowych.",
-    content: `Koniec z gubiącymi się kartkami, zeszytami i podwójnie wpisanymi dziećmi. **Dinner App** gromadzi wszystkie dane podopiecznych oraz pracowników stołówki w jednej, spójnej bazie:
+    description: "Edycja danych ucznia, wpisywanie wielu adresów e-mail, oznaczanie dofinansowań (SFCH, MOPS, Pracownik) oraz tworzenie własnej listy diet.",
+    content: `### Profil ucznia i dane kontaktowe
+Aby otworzyć kartę wybranej osoby, kliknij jej **nazwisko lub kółko z inicjałami** na górnym pasku narzędzi.
 
-### 1. Ergonomiczny profil ucznia i szybka edycja
-- **Zwarta i czytelna struktura**: Pole klasy umieszczone jest bezpośrednio obok okienka z imieniem i nazwiskiem, co zapewnia szybką i przejrzystą edycję danych bez zbędnego przewijania formularza.
-- **Kontakty i rozliczenia**: Osobny numer telefonu do mamy, numer telefonu do taty oraz adres e-mail do rozliczeń.
-- **Bezpośrednia korespondencja e-mail (przycisk \`✉️ Napisz wiadomość\`)**: Tuż obok pola adresu e-mail w profilu znajduje się dedykowany przycisk otwierający okno wysyłki wiadomości do rodziców danego dziecka.
-- **Szybka edycja seryjna (przycisk \`💾 Zapisz i następna ▶\`)**: Pozwala jednym kliknięciem zapisać wprowadzone zmiany i natychmiast przejść do profilu kolejnego ucznia z listy bez konieczności powracania do tabeli.
-- **Wizualne potwierdzenie zapisu (Feedback)**: Po kliknięciu „Zapisz dane” przycisk na 2,5 sekundy zmienia stan na zielony z ikoną \`✅\` i komunikatem \`Zapisano!\`, dając intendentowi natychmiastową pewność utrwalenia danych.
-- **Ochrona wprowadzonych danych**: Puste pola klasy, telefonów i adresu e-mail nigdy nie nadpisują wcześniej zapisanych w profilu danych pustą wartością.
+W profilu znajdują się następujące pola:
+- **Nazwisko i imię** oraz umieszczone obok pole **Klasa**,
+- **Numer telefonu do mamy** oraz **Numer telefonu do taty**,
+- **Adres e-mail do rozliczeń** wraz z przyciskiem **✉️ Napisz wiadomość**, który od razu otwiera okno wysyłki e-maila dla tego ucznia,
+- **Status / dofinansowanie** (SFCH, MOPS, Pracownik) oraz **Dieta żywieniowa**.
 
-### 2. Statusy i oznaczenia (SFCH / MOPS / Pracownik)
-Program pozwala natychmiast wyróżnić osoby korzystające z dofinansowań oraz personel szkoły:
-- 🟢 **SFCH (Stowarzyszenie / Fundacja)**: Uczeń objęty dofinansowaniem fundacji jest widoczny na liście dzięki jasnozielonemu tłu kafelka i plakietce \`[SFCH]\`.
-- 🟠 **MOPS (Opieka Społeczna)**: Uczeń objęty wsparciem MOPS jest oznaczony jasnopomarańczowym tłem kafelka i plakietką \`[MOPS]\`.
-- 🔵 **Pracownik**: Pracownik lub nauczyciel korzystający ze stołówki wyróżniony jest na liście jasnoniebieskim tłem kafelka oraz plakietką \`[PRACOWNIK]\`.
-- **Czysty i intuicyjny wybór statusu**: W profilu status wybiera się za pomocą estetycznych kafelków z samą nazwą i dedykowanym kolorem (bez zbędnych dopisków tekstowych o kolorach). Wszystkie statusy wykluczają się wzajemnie (maksymalnie jeden status lub żaden), a ich zmiana natychmiast aktualizuje wygląd listy oraz nagłówka profilu.
+#### Wiele adresów e-mail dla jednej osoby
+Jeśli rozliczenia mają trafiać do obojga rodziców, w polu adresu e-mail wpisz kilka adresów **oddzielonych średnikiem (\`;\`)**, na przykład:
+\`mama@poczta.pl; tata@poczta.pl\`
 
-### 3. Ewidencja diet żywieniowych
-- **Wybór wyłącznie z listy (brak wpisywania ręcznego)**: Pole wyboru diety działa w trybie zamkniętej listy rozwijanej – zablokowano możliwość przypadkowego wpisywania tekstu z klawiatury, co gwarantuje pełną spójność i brak literówek w nazwach diet.
-- **Domyślny brak diety (\`Brak\`)**: Aplikacja domyślnie nie narzuca żadnych sztywnych diet – jedyną stałą pozycją początkową jest \`Brak\`, a intendent sam definiuje wyłącznie te diety, które faktycznie występują w jego placówce. Każdy uczeń i pracownik ma domyślnie przypisaną wartość \`Brak\`, która jest trwale zabezpieczona przed usunięciem.
-- **Zarządzanie listą diet (przycisk \`➕\`)**: Dedykowany przycisk obok pola wyboru otwiera okno zarządzania, gdzie intendent może dodawać nowe, własne nazwy diet (np. *Bezglutenowa*, *Bezmleczna*, *Wegetariańska*) oraz usuwać te niepotrzebne.
-- **Bezpieczne usuwanie diet i ochrona danych uczniów**:
-  - Jeśli usuwana dieta jest przypisana do jakiegokolwiek ucznia lub pracownika, system wyświetla okno ostrzegawcze z dokładną liczbą przypisanych osób (\`Z tej diety korzysta x osób, czy na pewno chcesz usunąć?\`) i wymaga potwierdzenia.
-  - Po zatwierdzeniu usunięcia diety, u wszystkich osób, które miały ją przypisaną, dieta zostaje **automatycznie zaktualizowana na \`Brak\`** (zarówno na widoku profilu, jak i trwale w bazie danych), co eliminuje osierocone rekordy i zapobiega samoczynnemu powracaniu usuniętej diety.
-- Zdefiniowane diety są trwale zapamiętywane w ustawieniach programu i synchronizowane przy migracji bazy danych.
+- Przy zapisie program sam usunie zbędne spacje i powtórzone adresy.
+- Wiadomości wysyłane pojedynczo i seryjnie trafią jednocześnie na wszystkie podane adresy.
 
-### 4. Bezpieczne usuwanie profilu
-Możliwość usunięcia profilu ucznia z czytelnym komunikatem potwierdzającym. Usunięcie osoby kasuje kaskadowo w bazie danych również całą jej ewidencję obiadów oraz przypisaną historię zmian.`,
+#### Szybka edycja kolejnych osób
+Na dole karty profilu dostępne są przyciski ułatwiające uzupełnianie danych:
+- **💾 Zapisz dane**: Zapisuje wprowadzone zmiany. Po zapisaniu przycisk na 2,5 sekundy zmienia kolor na zielony i wyświetla komunikat **„✅ Zapisano!”**.
+- **💾 Zapisz i następna ▶**: Zapisuje zmiany i od razu otwiera profil kolejnej osoby z listy (bez wracania do tabeli).
+- **Powrót**: Wraca do tabeli obiadów bez zapisywania zmian.
+
+> 💡 **Ochrona przed przypadkowym wyczyszczeniem**: Puste pola klasy, telefonów lub e-maila nie nadpisują wcześniej zapisanych danych pustą wartością.
+
+### Statusy dofinansowań i pracowników
+W profilu można oznaczyć osoby objęte dofinansowaniem lub pracowników szkoły. Statusy wykluczają się wzajemnie – jedna osoba może mieć wybrany maksymalnie jeden status (aby go zdjąć, wystarczy ponownie kliknąć aktywny kafelek).
+
+| Status | Plakietka na liście | Kolor wyróżnienia | Zastosowanie |
+|---|---|---|---|
+| **SFCH** | \`SFCH\` | 🟢 Jasnozielony | Uczeń z dofinansowaniem fundacji lub stowarzyszenia |
+| **MOPS** | \`MOPS\` | 🟠 Jasnopomarańczowy | Uczeń ze wsparciem ośrodka pomocy społecznej |
+| **Pracownik** | \`PRACOWNIK\` | 🔵 Jasnoniebieski | Nauczyciel lub inny pracownik stołujący się w szkole |
+| *brak zaznaczenia* | — | Białe tło | Standardowy uczeń |
+
+Wybrany status natychmiast zmienia kolor kafelka na liście po lewej stronie oraz kolor komórki z nazwiskiem w zbiorczych raportach Excel.
+
+### Diety żywieniowe
+Pole diety działa jako **zamknięta lista wyboru** – nie można wpisywać nazwy ręcznie z klawiatury, dzięki czemu nie powstają literówki (np. „bez glutenu” i „bezglutenowa” jako dwie różne pozycje).
+
+#### Dodawanie własnych diet
+- Domyślnie jedyną stałą pozycją w programie jest **\`Brak\`** – jest przypisana do każdej nowej osoby i nie można jej usunąć.
+- Kliknij przycisk **\`➕\`** obok listy diet, aby otworzyć okno zarządzania dietami.
+- Wpisz nazwę diety występującej w Twojej szkole (np. *Bezglutenowa*, *Bezmleczna*, *Wegetariańska*) i kliknij **Dodaj** (lub naciśnij \`Enter\`).
+- Lista diet zapisuje się natychmiast po każdej zmianie i od razu pojawia się także w filtrze diety w widoku **Dane zbiorcze**. Program pilnuje, aby nie dodać dwóch diet o tej samej nazwie.
+
+#### Bezpieczne usuwanie diety
+- W oknie zarządzania dietami każdą własną dietę można usunąć przyciskiem obok jej nazwy.
+- Jeśli z usuwanej diety korzystają jacyś uczniowie lub pracownicy, program wyświetli ostrzeżenie z dokładną liczbą osób (*„Z tej diety korzysta X osób, czy na pewno chcesz usunąć?”*).
+- Po potwierdzeniu dieta u wszystkich tych osób zostanie **automatycznie zmieniona na \`Brak\`** (zarówno na ekranie, jak i w bazie danych).
+
+### Usuwanie osoby z kartoteki
+Przycisk **🗑 Usuń osobę** na dole profilu usuwa wybraną osobę po wcześniejszym potwierdzeniu w oknie dialogowym.
+
+> ⚠️ Usunięcie osoby kasuje również całą jej dotychczasową ewidencję obiadów oraz historię zmian. Po usunięciu program automatycznie zaznacza kolejną osobę z listy.`,
     screenshots: [
       {
         src: "/screenshots/kartoteka_ucznia_edycja.png",
@@ -110,81 +160,89 @@ Możliwość usunięcia profilu ucznia z czytelnym komunikatem potwierdzającym.
       }
     ],
     steps: [
-      "Odszukaj osobę na liście lub wpisz nazwisko w polu wyszukiwarki na żywo.",
-      "W profilu ucznia uzupełnij klasę, telefony rodziców lub adres e-mail (możesz od razu kliknąć „✉️ Napisz wiadomość” obok pola e-mail).",
-      "Wybierz odpowiedni kafelek statusu (SFCH, MOPS lub Pracownik) oraz wskaż dietę z listy rozwijanej (lub dodaj nową dietę przyciskiem „➕”).",
-      "Kliknij „Zapisz dane” (zobaczysz zielone potwierdzenie „✅ Zapisano!”) lub użyj przycisku „💾 Zapisz i następna ▶”, aby od razu przejść do kolejnej osoby z listy."
+      "Wybierz osobę z listy po lewej stronie, a następnie kliknij jej nazwisko lub inicjały na górnym pasku.",
+      "Uzupełnij klasę, numery telefonów lub adres e-mail (kilka adresów rozdziel średnikiem, np. mama@poczta.pl; tata@poczta.pl).",
+      "Jeśli trzeba, zaznacz status (SFCH, MOPS lub Pracownik) oraz wybierz dietę z listy (nowe diety dodasz przyciskiem „➕”).",
+      "Kliknij „💾 Zapisz dane” (pojawi się zielony napis „✅ Zapisano!”) albo „💾 Zapisz i następna ▶”, aby przejść od razu do kolejnego ucznia."
     ],
     faq: [
       {
-        q: "Do czego służą statusy SFCH, MOPS oraz Pracownik?",
-        a: "Pozwalają natychmiast odróżnić na liście oraz w wyeksportowanych arkuszach Excel uczniów z dofinansowaniem fundacji (SFCH – zielony), ośrodka pomocy społecznej (MOPS – pomarańczowy) oraz nauczycieli i personel (Pracownik – niebieski)."
+        q: "Jak wpisać adres e-mail zarówno do mamy, jak i do taty jednego ucznia?",
+        a: "Wpisz oba adresy w polu e-mail i rozdziel je średnikiem, np. mama@poczta.pl; tata@poczta.pl. Program sam usunie zbędne spacje i wyśle rozliczenie na oba adresy naraz."
       },
       {
-        q: "Co się stanie z uczniami, jeśli usunę dietę, z której dotychczas korzystali?",
-        a: "Program najpierw wyświetli ostrzeżenie z dokładną liczbą osób korzystających z tej diety. Po potwierdzeniu usunięcia program automatycznie przestawi dietę u tych osób na bezpieczną wartość „Brak” zarówno na ekranie, jak i w bazie danych."
+        q: "Co się stanie z uczniami, jeśli usunę dietę, którą mieli wcześniej wybraną?",
+        a: "Program pokaże ostrzeżenie z liczbą osób przypisanych do tej diety. Po potwierdzeniu automatycznie ustawi u wszystkich tych osób wartość „Brak”."
       },
       {
-        q: "Jak najszybciej uzupełnić dane kontaktowe u kilkudziesięciu uczniów po kolei?",
-        a: "Skorzystaj z przycisku „💾 Zapisz i następna ▶” w profilu ucznia – jedno kliknięcie zapisuje zmiany u bieżącego dziecka i od razu otwiera kartę kolejnej osoby z listy."
+        q: "Jak wyłączyć wcześniej zaznaczony status (np. MOPS)?",
+        a: "Wejdź w profil ucznia i kliknij ponownie zaznaczony kafelek statusu, aby go odznaczyć, a następnie kliknij „Zapisz dane”."
+      },
+      {
+        q: "Jak najszybciej uzupełnić dane u kilkudziesięciu uczniów po kolei?",
+        a: "Użyj przycisku „💾 Zapisz i następna ▶” na dole profilu – jednym kliknięciem zapiszesz bieżącą osobę i przejdziesz do kolejnej z listy."
       }
     ]
   },
   {
     id: "import-danych-excel",
     number: "03",
-    title: "Import danych z pliku Excel (.xlsx) i bezpieczna aktualizacja",
-    shortTitle: "Import z Excela (.xlsx)",
-    category: "Dane i uczniowie",
+    title: "Import danych z pliku Excel (.xlsx)",
+    shortTitle: "Import z Excela",
+    category: "Uczniowie i dane",
     iconName: "FileSpreadsheet",
     hasExcelTemplate: true,
     screenshotSize: "medium",
-    description: "Dwuetapowy import uczniów, kontaktów i grafików posiłków z pliku .xlsx, interaktywny pasek postępu oraz opcje bezpieczeństwa chroniące bazę danych.",
-    content: `Import z pliku Excel to najszybszy sposób na uruchomienie programu we wrześniu oraz bieżącą aktualizację bazy w trakcie roku szkolnego. Program pozwala wgrać listę uczniów, kontakty do rodziców oraz tygodniowy grafik obiadów w kilka sekund.
+    description: "Wczytywanie listy uczniów, danych kontaktowych i planów posiłków z arkusza Excel (.xlsx) wraz z opisem opcji bezpieczeństwa.",
+    content: `### Przygotowanie pliku Excel
+Przycisk **📁 Importuj .xlsx** w lewym panelu pozwala wczytać uczniów, telefony, adresy e-mail oraz tygodniowy plan posiłków bezpośrednio z pliku Excel. Wiersze 1–2 to nagłówki, a dane uczniów zaczynają się od **wiersza 3**.
 
-### Pełna elastyczność formatu arkusza Excel (.xlsx)
-Program automatycznie dopasowuje się do struktury Twojego pliku:
-1. **Standardowy arkusz z e-mailem (15 kolumn)**:
-   - **Kolumny A – E (Dane osobowe i kontakty)**: Klasa, Nazwisko i imię, Telefon do mamy, Telefon do taty, Adres e-mail (obsługuje również adresy z prefiksem \`mailto:\`).
-   - **Kolumny F – O (Plan posiłków Pn – Pt)**: Pod każdym dniem roboczym kolumny *zupa* oraz *II danie* (wpisujesz \`1\` = posiłek wykupiony, \`0\` lub puste = brak posiłku).
-2. **Starsze szablony szkolne bez e-maila (14 kolumn)**: Pełna kompatybilność wsteczna.
-3. **Arkusze tylko z danymi kontaktowymi (od 2 do 5 kolumn)**: Jeśli chcesz zaktualizować wyłącznie same telefony, adresy e-mail czy klasy uczniów bez ruszania posiłków – program bez problemu odczyta taki plik!
+#### Obsługiwane układy kolumn
+Program automatycznie rozpoznaje trzy rodzaje arkuszy:
+1. **Pełny arkusz z e-mailem (15 kolumn, A–O)**:
+   - **A**: klasa, **B**: nazwisko i imię *(pole wymagane – wiersz bez nazwiska jest pomijany)*, **C**: telefon do mamy, **D**: telefon do taty, **E**: adres e-mail (można podać kilka adresów oddzielonych średnikiem \`;\`, program sam usuwa zbędne spacje i przedrostek \`mailto:\`).
+   - **F–O**: 10 kolumn posiłków od poniedziałku do piątku (dla każdego dnia osobno *zupa* i *II danie*).
+2. **Starszy arkusz bez kolumny e-mail (14 kolumn)**: Kolumna e-mail jest wykrywana automatycznie, więc starsze pliki również działają poprawnie.
+3. **Arkusz wyłącznie z danymi kontaktowymi (2–5 kolumn)**: Pozwala uzupełnić same klasy, telefony lub adresy e-mail bez zmieniania obiadów.
 
----
+#### Jak wpisywać posiłki w komórkach
+| Wartość w komórce Excela | Jak odczytuje to program |
+|---|---|
+| \`1\`, dowolna liczba dodatnia, \`x\`, \`+\`, \`tak\`, \`yes\` | Posiłek zaplanowany |
+| \`0\`, liczba ujemna, \`-\`, \`nie\`, \`no\` | Brak posiłku |
+| Pusta komórka | **Bez zmian** – nie nadpisuje istniejących obiadów *(chyba że zaznaczysz opcję „Puste komórki jako 0”)* |
 
-### Dwuetapowy proces importu i pasek postępu na żywo
-Po kliknięciu przycisku *„Importuj .xlsx”* nad listą uczniów program prowadzi Cię przez dwa przejrzyste kroki:
+### Przebieg importu (2 kroki)
+Import składa się z dwóch prostych kroków:
 
-- **Krok 1 – Wybór zakresu, trybu i opcji bezpieczeństwa**:
-  - **Wybór roku szkolnego i miesięcy**: Wskazujesz rok szkolny (np. *2026/2027*) oraz zaznaczasz miesiące, do których ma trafić importowany grafik (np. cały rok szkolny IX–VI lub tylko bieżący miesiąc). Miesiące wakacyjne (*Lipiec*, *Sierpień*) są wizualnie wyróżnione.
-  - Wybierasz potrzebne opcje bezpieczeństwa (szczegółowo opisane poniżej).
+#### Krok 1 – wybór miesięcy i opcji bezpieczeństwa
+- Wybierz **rok szkolny** (strzałkami \`–\` / \`+\`) i zaznacz **miesiące**, do których ma trafić grafik (np. cały rok szkolny IX–VI lub tylko bieżący miesiąc). Miesiące wakacyjne (lipiec, sierpień) są wyraźnie oznaczone.
+- W razie potrzeby włącz jedną z trzech opcji bezpieczeństwa opisanych poniżej (domyślnie wszystkie są wyłączone).
 
-- **Krok 2 – Automatyczne wczytanie pliku i pasek postępu (Progress Bar)**:
-  - Wskazujesz plik \`.xlsx\` przygotowany przez szkołę.
-  - **Ochrona dni wolnych od szkoły przy imporcie**: Niezależnie od wybranych opcji posiłki nigdy nie są zapisywane w dniach oznaczonych w kalendarzu jako wolne od szkoły – dni te są automatycznie pomijane, chroniąc integralność kalendarza szkolnego.
-  - **Interaktywny pasek postępu (Progress Bar)**: Po wybraniu pliku program wyświetla eleganckie okno overlay z animowanym paskiem postępu i bieżącym statusem (wczytywanie arkusza, przetwarzanie kolejnych uczniów wraz z wyświetlaniem ich nazwisk i klas, zapis w bazie danych, odświeżanie ewidencji).
-  - **Czytelne podsumowanie po zakończeniu**: Dokładny raport z wyszczególnieniem dodanych uczniów, zaktualizowanych profili, pominiętych osób (w trybie aktualizacji tylko istniejących), zaktualizowanych grafików obiadów oraz obiadów zachowanych bez zmian.
+#### Krok 2 – wczytanie pliku i pasek postępu
+- Wskaż plik \`.xlsx\` zapisany na komputerze.
+- Program dopasowuje osoby po **nazwisku i imieniu** (wielkość liter nie ma znaczenia).
+- W trakcie wczytywania widać **okno z paskiem postępu**, nazwiskiem aktualnie przetwarzanej osoby oraz etapem pracy.
+- Po zakończeniu wyświetla się **podsumowanie**: ilu dodano nowych uczniów, ile profili uzupełniono, ile osób pominięto oraz dla ilu osób zaktualizowano lub zachowano obiady.
 
----
+> 💡 **Co jest chronione automatycznie podczas importu?**
+> Dni oznaczone w Ustawieniach jako **wolne od szkoły** są zawsze pomijane (niezależnie od wybranych opcji). Wcześniejsze **odwołania nieobecności** pozostają zachowane. Puste komórki w kolumnach kontaktowych (klasa, telefony, e-mail) nigdy nie kasują danych już zapisanych w profilu.
+> *Uwaga: diety oraz statusy (SFCH / MOPS / Pracownik) nie są wczytywane z Excela – ustawia się je w profilu osoby.*
 
-### Opcja 1: ⚡ Aktualizacja tylko istniejących uczniów [OPCJA]
-- **Jak działa?** Zaktualizuje dane wyłącznie dla uczniów już wprowadzonych do programu. Osoby z pliku Excel, których nie ma w bazie, zostaną pominięte (nowi uczniowie nie będą dodawani).
-- **Kiedy z niej korzystać?** Gdy otrzymujesz z sekretariatu zbiorczy plik obejmujący całą szkołę (np. 500 uczniów), a obiady jada tylko 160 zapisanych dzieci. Włączenie tej opcji zaktualizuje dane stołowników bez dodawania pozostałych 340 uczniów do bazy.
+### Trzy opcje bezpieczeństwa importu
 
----
+#### Aktualizacja tylko istniejących uczniów
+- **Działanie**: Aktualizuje dane wyłącznie osobom, które są już zapisane w programie. Pozostałe nazwiska z pliku Excel są pomijane (nowi uczniowie nie są dodawani).
+- **Kiedy użyć**: Gdy dostajesz z sekretariatu listę całej szkoły (np. 500 uczniów), a chcesz zaktualizować dane tylko dla dzieci zapisanych na obiady.
 
-### Opcja 2: 🔒 Tylko dodawaj nowe dane (nie zmieniaj istniejących) [OPCJA]
-- **Jak działa?** Gdy uczeń posiada już w bazie uzupełniony telefon, e-mail, klasę lub posiłki w wybranym miesiącu, program **nie nadpisze tych danych** niezależnie od zawartości pliku Excel. Zostaną dodani nowi uczniowie oraz uzupełnione wyłącznie te pola w profilach, które dotychczas były puste, a także nadane posiłki wyłącznie dla uczniów, którzy w danym miesiącu nie mieli jeszcze żadnego grafiku.
-- **Kiedy z niej korzystać?** Gdy w trakcie roku wprowadziłeś już własne korekty w programie, a teraz wgrywasz kolejny arkusz z sekretariatu i chcesz uzupełnić wyłącznie brakujące informacje.
+#### Tylko dodawaj nowe dane (nie zmieniaj istniejących)
+- **Działanie**: Nie nadpisuje żadnych danych, które uczeń już ma wpisane w programie (klasy, telefonów, e-maila ani obiadów w wybranym miesiącu). Dodaje nowych uczniów, uzupełnia wyłącznie puste pola i wpisuje obiady tylko osobom, które nie miały jeszcze grafiku w danym miesiącu.
+- **Kiedy użyć**: Gdy wprowadziłeś już własne poprawki w programie i chcesz bezpiecznie dograć tylko brakujące informacje z nowego pliku.
 
----
+#### Puste komórki posiłków interpretuj jako 0
+- **Działanie**: Jeśli w pliku Excel wpisano tylko \`1\` przy wybranych dniach, a zamiast \`0\` zostawiono puste pola, ta opcja potraktuje puste komórki jako brak posiłku i wyzeruje obiady w te dni.
 
-### Opcja 3: 🍽️ Puste komórki posiłków interpretuj jako 0 [OPCJA]
-- **Kiedy jest potrzebna?** Funkcja ta jest niezbędna w sytuacji, gdy w importowanym pliku Excel (\`.xlsx\`) zamiast standardowego zapisu \`1\` i \`0\`, ktoś wpisał tylko \`1\` (zapisany na obiad), natomiast zamiast \`0\` pozostawił **puste komórki**. Włączenie tej opcji sprawia, że program prawidłowo zinterpretuje te puste pola jako brak posiłku (\`0\`) i wyzeruje obiady w te dni.
-- **Domyślne bezpieczeństwo i ochrona obiadów**: Gdy powyższa opcja jest wyłączona (stan domyślny), puste komórki w kolumnach posiłków nie nadpisują ani nie usuwają dotychczasowych obiadów ucznia w bazie.
-- **Niezależna ochrona danych kontaktowych**: Niezależnie od wybranej opcji dla posiłków, puste komórki w kolumnach z danymi kontaktowymi (klasa, telefon mamy, telefon taty, e-mail) są zawsze pomijane i nigdy nie czyszczą wprowadzonych wcześniej danych w profilu ucznia.
-
-> **⚠️ Ostrzeżenie przed utratą danych**: W przypadku, gdy opcja *„Puste komórki posiłków interpretuj jako 0”* jest zaznaczona, a wszystkie komórki dotyczące posiłków są puste (na przykład gdy intendent importuje plik Excel zawierający wyłącznie numery telefonów rodziców czy adresy e-mail), **wszystkie dotychczasowe obiady ucznia w wybranych miesiącach zostaną usunięte / wyzerowane**! Podczas aktualizowania samych danych kontaktowych opcja ta musi bezwzględnie pozostać odznaczona.`,
+> ⚠️ **Ważne ostrzeżenie**: Jeśli wgrywasz plik zawierający **tylko dane kontaktowe** (klasy, telefony, e-maile) bez wypełnionych kolumn posiłków, ta opcja **MUSI pozostać odznaczona**. W przeciwnym razie program uzna puste pola za zera i wyzeruje dotychczasowe obiady uczniów w wybranych miesiącach!`,
     screenshots: [
       {
         src: "/screenshots/ustawienia_importu_posilkow.png",
@@ -192,71 +250,82 @@ Po kliknięciu przycisku *„Importuj .xlsx”* nad listą uczniów program prow
       }
     ],
     steps: [
-      "Pobierz gotowy wzór pliku .xlsx (zielony przycisk powyżej) lub skopiuj nagłówki do pustego arkusza.",
-      "Uzupełnij arkusz danymi uczniów (pełne deklaracje obiadów w 15 kolumnach lub same dane kontaktowe w 2–5 kolumnach).",
-      "W programie kliknij przycisk „Importuj .xlsx” nad listą uczniów.",
-      "W Kroku 1 wybierz rok szkolny, zaznacz miesiące obowiązywania grafiku oraz dostosuj opcje bezpieczeństwa.",
-      "W Kroku 2 wskaż plik .xlsx na dysku – obserwuj interaktywny pasek postępu, a po zakończeniu sprawdź szczegółowe podsumowanie importu."
+      "Pobierz gotowy wzór pliku .xlsx (zielony przycisk wyżej) lub kliknij „Kopiuj nagłówki” i wklej je (Ctrl+V) w komórce A1 nowego arkusza Excel.",
+      "Wpisz dane uczniów od wiersza 3 (pełny arkusz z posiłkami lub same dane kontaktowe) i zapisz plik.",
+      "W programie kliknij „📁 Importuj .xlsx” w lewym panelu.",
+      "W Kroku 1 zaznacz rok szkolny, wybrane miesiące i ewentualne opcje bezpieczeństwa, po czym kliknij „Dalej”.",
+      "W Kroku 2 wybierz swój plik .xlsx, poczekaj na zakończenie paska postępu i sprawdź raport podsumowujący."
     ],
     faq: [
       {
-        q: "Co program robi domyślnie, gdy komórka z posiłkiem w Excelu jest pusta?",
-        a: "Domyślnie program chroni Twoje dane – pusta komórka w Excelu nie wyzeruje zaplanowanych obiadów ucznia w bazie. Obiady zostaną wyzerowane pustymi polami tylko wtedy, gdy celowo zaznaczysz opcję „Puste komórki posiłków interpretuj jako 0”."
+        q: "Co się stanie, jeśli w pliku Excel komórka z posiłkiem jest pusta?",
+        a: "Domyślnie program nie zmienia zapisanych wcześniej obiadów ucznia. Puste komórki wyzerują obiady tylko wtedy, gdy celowo włączysz opcję „Puste komórki posiłków interpretuj jako 0”."
       },
       {
-        q: "Na co uważać przy imporcie pliku zawierającego wyłącznie telefony i adresy e-mail?",
-        a: "Podczas importowania samych danych kontaktowych opcja „Puste komórki posiłków interpretuj jako 0” musi być bezwzględnie ODZNACZONA – w przeciwnym razie brak posiłków w pliku wyzerowałby dotychczasowe obiady dzieci."
+        q: "O czym pamiętać przy wgrywaniu pliku z samymi telefonami i adresami e-mail?",
+        a: "Opcja „Puste komórki posiłków interpretuj jako 0” musi być wtedy WYŁĄCZONA. W przeciwnym razie brak posiłków w pliku wyzerowałby dotychczasowe obiady w wybranych miesiącach."
       },
       {
-        q: "Czy import z pliku Excel może przypadkowo przypisać obiady w dni wolne od szkoły?",
-        a: "Nie. Niezależnie od wybranych opcji importu posiłki nigdy nie są zapisywane w dniach oznaczonych w kalendarzu jako wolne od szkoły."
+        q: "Czy import z Excela może wpisać posiłki w dni wolne od szkoły?",
+        a: "Nie. Dni oznaczone w Ustawieniach jako wolne od szkoły są podczas importu zawsze pomijane, niezależnie od zaznaczonych opcji."
       },
       {
-        q: "Co się stanie, jeśli w pliku Excel komórka z telefonem lub e-mailem jest pusta?",
-        a: "Niezależnie od wybranych opcji dla posiłków, puste komórki w kolumnach kontaktowych (klasa, telefon mamy, telefon taty, e-mail) są zawsze pomijane i nigdy nie kasują wcześniej zapisanych danych w profilu ucznia."
+        q: "Czy pusta komórka w kolumnie telefonu albo e-maila skasuje numer już zapisany u ucznia?",
+        a: "Nie. Puste komórki w kolumnach klasy, telefonów i adresu e-mail są zawsze pomijane i nigdy nie czyszczą istniejących danych."
       }
     ]
   },
   {
     id: "ewidencja-posilkow",
     number: "04",
-    title: "Ewidencja posiłków, planowanie i historia zmian",
-    shortTitle: "Ewidencja i historia zmian",
+    title: "Planowanie posiłków i historia zmian",
+    shortTitle: "Planowanie i historia",
     category: "Codzienna praca",
     iconName: "CalendarCheck",
-    description: "Trzy wyspecjalizowane tryby edycji w oknie „Zmień dane”, podsumowanie kosztowe na żywo (Live Counter) oraz chronologiczny rejestr historii zmian posiłków.",
-    content: `Codzienna ewidencja obiadów oraz modyfikacja grafików w programie **Dinner App** są szybkie, przejrzyste i zabezpieczone przed pomyłkami:
+    description: "Szybkie ustawianie planu obiadów i odwołań dla jednego ucznia w oknie „Zmień dane” (jeden lub wiele miesięcy) oraz podgląd historii zmian.",
+    content: `### Trzy tryby w oknie „Zmień dane”
+Aby szybko zmienić plan posiłków albo odwołać kilka dni naraz dla wybranej osoby, kliknij przycisk **✏️ Zmień dane** na górnym pasku. Okno ma trzy zakładki (tryby pracy) przełączane na górze.
 
-### 1. Trzy wyspecjalizowane tryby pracy w oknie „Zmień dane”
-Okno **„Zmień dane”** automatycznie podpowiada aktualny rozkład posiłków ucznia z bieżącego miesiąca jako punkt wyjścia (*Inteligentny start*) i oferuje trzy tryby pracy:
+> 💡 Po otwarciu okna program automatycznie podpowiada aktualny tygodniowy rozkład obiadów tego ucznia z bieżącego miesiąca – wystarczy go lekko poprawić i zapisać.
 
-1. **Tryb A – Planowane (jeden miesiąc)**:
-   - Precyzyjna edycja pojedynczych dni roboczych miesiąca (włączanie/wyłączanie zupy i drugiego dania dla konkretnej daty).
-   - Lewa kolumna z szablonem tygodniowym (Pn–Pt) i przyciskami szybkiego wypełnienia: *Pełne obiady*, *Tylko zupy*, *Tylko drugie dania*, *Wyczyść*.
-   - Pod każdym dniem widoczny jest czytelny skrót planu (*„Zupa + II danie”*, *„Tylko zupa”*, *„Brak planu”*).
-2. **Tryb B – Odwołane (masowe odwoływanie w miesiącu)**:
-   - Dedykowany moduł pozwalający hurtowo odwołać posiłki wybranego ucznia w danym miesiącu (np. zaplanowane leczenie, sanatorium lub dłuższa nieobecność).
-   - Tygodniowy szablon odwołań (Pn–Pt) dla zup i drugich dań oraz przyciski szybkiej akcji: *Odwołaj wszystkie zaplanowane* oraz *Wyczyść wszystkie odwołania*.
-   - **Pełne bezpieczeństwo**: pola odwołań w dniach bez zaplanowanego posiłku są zablokowane, a nad każdym dniem widnieje plakietka z podglądem pierwotnego planu.
-3. **Tryb C – Wiele miesięcy (szablon na cały semestr lub rok szkolny)**:
-   - Definiowanie stałego tygodniowego planu obiadów i zastosowanie go od razu na dowolnie wybrane miesiące (np. od września do czerwca).
-   - Wygodna siatka miesięcy (IX–VI) ze skrótami (*Tylko bieżący miesiąc*, *Cały rok szkolny*, *Zaznacz wszystkie*, *Odznacz wszystkie*).
-   - **Inteligentna ochrona odwołań**: Zmiana planu na wiele miesięcy nie niszczy wprowadzonych wcześniej zgłoszeń nieobecności (odwołań) na konkretne dni.
+#### Tryb A – Planowane (jeden miesiąc)
+Służy do ustawienia lub zmiany planu posiłków na jeden konkretny miesiąc:
+- **Lewa kolumna (szablon tygodniowy Pn–Pt)**: Zaznaczasz zupę i/lub drugie danie dla poszczególnych dni tygodnia albo używasz gotowych przycisków **Pełne obiady**, **Tylko zupy**, **Tylko drugie dania**, **Wyczyść**. Kliknięcie **Zastosuj szablon** wypełnia cały miesiąc.
+- **Prawa kolumna (pojedyncze dni miesiąca)**: Możesz poprawić konkretne daty ręcznie (np. dodać jedną zupę w środę). Pod każdym dniem widać skrót (*„Zupa + II danie”*, *„Tylko zupa”*, *„Brak planu”*).
+- Dni wolne od szkoły są wyszarzone z oznaczeniem „Wolne od szkoły” i nie można ich edytować.
 
-### 2. Podsumowanie kosztowe na żywo (Live Counter) i ochrona dni wolnych
-- **Live Counter w stopce okna**: Stopka okna edycji na bieżąco kalkuluje i wyświetla liczbę zup i drugich dań oraz dokładną łączną kwotę w zł dla wprowadzanych zmian, natychmiast reagując na każdą modyfikację checkboxa.
-- **Automatyczna ochrona dni wolnych od szkoły**: Zapis planu (zarówno w trybie jednego miesiąca, jak i wielu miesięcy) bezwzględnie pomija dni oznaczone w kalendarzu jako wolne od szkoły. Przy planowaniu wielomiesięcznym aplikacja wyświetla czytelny żółty pasek ostrzegawczy informujący o liczbie dni wolnych przypadających w wybranym okresie.
+#### Tryb B – Odwołane (masowe odwoływanie w miesiącu)
+Służy do szybkiego odwołania posiłków wybranego ucznia w danym miesiącu (np. przy dłuższej chorobie lub wyjeździe do sanatorium):
+- Dostępny jest szablon tygodniowy odwołań oraz przyciski **Odwołaj wszystkie zaplanowane** i **Wyczyść wszystkie odwołania**.
+- Nad każdym dniem widać informację, co było zaplanowane (\`Plan: ...\`).
+- W dniach bez zaplanowanego posiłku pole odwołania jest zablokowane – nie da się odwołać posiłku, którego nie ma.
 
-### 3. Historia zmian posiłków w danym miesiącu
-Bezpośrednio pod tabelą ewidencji obiadów każdego ucznia znajduje się przycisk **„Zobacz historię zmian”**, który otwiera szczegółowy rejestr korekt planu posiłków dokonanych w trakcie trwania danego miesiąca:
-- **Kluczowe wskaźniki (KPI)**: Prezentuje bilans netto posiłków dodanych i usuniętych dla danego miesiąca (np. \`+3 zupy, -1 drugie danie\`) oraz łączną sumę wprowadzonych modyfikacji.
-- **Zbiorczy zapis operacji (bez rozbijania na każdy dzień)**: Każda modyfikacja (np. zmiana szablonu, edycja dni lub tabeli) jest zapisywana jako pojedynczy wpis z łączną liczbą dodanych/usuniętych zup i drugich dań (\`+/- zup\`, \`+/- drugie dania\`), co zapewnia maksymalną przejrzystość i zwięzłość historii.
-- **Chronologiczny dziennik zdarzeń**: Każdy wpis zawiera dokładną datę i godzinę modyfikacji, podsumowanie zmian dla zup i drugich dań oraz rodzaj wykonanej operacji (*szablon tygodniowy*, *edycja dni*, *tabela główna*).
-- Rejestracja dotyczy wyłącznie posiłków planowanych (odwołania nieobecności są rejestrowane i widoczne bezpośrednio w samej ewidencji).`,
+#### Tryb C – Wiele miesięcy (cały semestr lub rok szkolny)
+Pozwala ustawić stały tygodniowy rozkład posiłków i zapisać go od razu na kilka lub wszystkie miesiące roku szkolnego:
+- Wybierasz **rok szkolny** (strzałkami \`–\` / \`+\`) i zaznaczasz miesiące na siatce (IX–VI) lub używasz skrótów: **Tylko bieżący miesiąc**, **Cały rok szkolny**, **Zaznacz wszystkie**, **Odznacz wszystkie**.
+- Ustawiasz szablon tygodniowy Pn–Pt i zapisujesz.
+- **Ochrona wcześniejszych odwołań**: Zmiana planu na wiele miesięcy **nie kasuje** zgłoszonych wcześniej nieobecności – odwołanie pozostaje tam, gdzie posiłek nadal jest w planie.
+
+### Podsumowanie na żywo i dni wolne
+- **Licznik w stopce okna**: Podczas zaznaczania lub odznaczania posiłków na dole okna od razu przelicza się liczba zup, drugich dań oraz łączna kwota w zł.
+- **Automatyczne pomijanie dni wolnych**: Zapis planu (zarówno w trybie jednego miesiąca, jak i wielu miesięcy) zawsze omija dni wolne od szkoły. W trybie wielomiesięcznym na dole pojawia się żółty pasek z informacją, ile dni wolnych przypada w zaznaczonym okresie.
+
+### Historia zmian planu posiłków
+Pod tabelą ewidencji każdego ucznia znajduje się przycisk **🕒 Zobacz historię zmian**. Pokazuje on wszystkie korekty planu posiłków wprowadzone **w trakcie trwania wybranego miesiąca**.
+
+#### Co widać w historii zmian
+- **Podsumowanie na górze okna**: Łączny bilans dodanych i usuniętych zup oraz drugich dań w danym miesiącu (np. \`+3 zupy, -1 drugie danie\`).
+- **Lista chronologiczna**: Każdy wpis zawiera datę i godzinę (\`dd.MM.rrrr, GG:MM\`), rodzaj operacji (*Szablon tygodniowy*, *Edycja dni*, *Tabela ewidencji*) oraz łączną zmianę zup i drugich dań.
+- Zamiast rozbijać jedną akcję na kilkanaście wierszy (osobno dla każdego dnia), program zapisuje **jeden zbiorczy wpis** dla całej operacji, dzięki czemu lista jest krótka i czytelna.
+
+#### Czego historia nie obejmuje
+- **Odwołań nieobecności** – te są widoczne bezpośrednio w czerwonym wierszu tabeli ewidencji.
+- **Importu z pliku Excel** oraz **masowych odwołań po klasach**.
+- Zmian wprowadzanych z wyprzedzeniem na inne miesiące (historia dotyczy korekt robionych na bieżąco w trakcie danego miesiąca).`,
     screenshots: [
       {
         src: "/screenshots/Zrzut ekranu 2026-09-21 114147.png",
-        caption: "Konfiguracja planowanych posiłków – seryjne szablony tygodniowe, kalendarz dni roboczych i Live Counter"
+        caption: "Konfiguracja planowanych posiłków – seryjne szablony tygodniowe, kalendarz dni roboczych i podsumowanie na żywo"
       },
       {
         src: "/screenshots/Zrzut ekranu 2026-09-21 114215.png",
@@ -264,45 +333,55 @@ Bezpośrednio pod tabelą ewidencji obiadów każdego ucznia znajduje się przyc
       }
     ],
     steps: [
-      "Wybierz ucznia z listy i kliknij fioletowy przycisk „Zmień dane” na górnym pasku.",
-      "Wybierz właściwy tryb pracy: „Planowane (jeden miesiąc)”, „Odwołane” lub „Wiele miesięcy”.",
-      "Skorzystaj z gotowych przycisków szablonu tygodniowego (np. „Pełne obiady”, „Tylko zupy”) lub dostosuj poszczególne dni.",
-      "Sprawdź kalkulację na żywo (Live Counter) w stopce okna i kliknij „Zapisz zmiany”.",
-      "Aby przejrzeć dziennik wprowadzonych korekt planu w danym miesiącu, kliknij przycisk „Zobacz historię zmian” pod tabelą ewidencji."
+      "Wybierz ucznia z listy po lewej i kliknij przycisk „✏️ Zmień dane” na górnym pasku.",
+      "Wybierz odpowiednią zakładkę na górze okna: Planowane (jeden miesiąc), Odwołane lub Wiele miesięcy.",
+      "Ustaw szablon tygodniowy (np. „Pełne obiady”, „Tylko zupy”) albo zaznacz konkretne dni w kalendarzu.",
+      "Sprawdź wyliczoną liczbę posiłków i kwotę na dole okna, a następnie kliknij „Zapisz zmiany”.",
+      "Aby sprawdzić historię korekt planu w bieżącym miesiącu, kliknij „🕒 Zobacz historię zmian” pod tabelą ucznia."
     ],
     faq: [
       {
-        q: "Co się stanie, jeśli w tabeli wycofam posiłek z planu w dniu, w którym wcześniej zgłoszono już odwołanie?",
-        a: "Wbudowane zabezpieczenie logiczne automatycznie usunie powiązane z tym dniem odwołanie, dzięki czemu liczba odwołań nigdy nie przekroczy liczby posiłków zaplanowanych."
+        q: "Czy zmiana planu w trybie „Wiele miesięcy” skasuje wcześniej wpisane odwołania ucznia?",
+        a: "Nie. Wcześniejsze odwołania są zachowywane we wszystkich dniach, w których posiłek nadal pozostaje zaplanowany."
       },
       {
-        q: "Co zapisuje się w oknie „Zobacz historię zmian” pod tabelą ucznia?",
-        a: "Okno to rejestruje wszystkie korekty posiłków planowanych dokonane w trakcie danego miesiąca wraz z dokładną datą, godziną, rodzajem operacji oraz bilansem netto dodanych i odjętych zup oraz drugich dań."
+        q: "Co dokładnie trafia do okna „Zobacz historię zmian”?",
+        a: "Wszystkie zmiany planu posiłków (dodane i usunięte zupy oraz drugie dania) wprowadzone w trakcie danego miesiąca w tabeli lub w oknie „Zmień dane”, wraz z datą, godziną i rodzajem operacji."
       },
       {
-        q: "Co się stanie z odwołaniami, gdy zmienię plan posiłków ucznia w trybie wielomiesięcznym?",
-        a: "Wcześniej wprowadzone odwołania nieobecności są w 100% chronione – zmiana planu na wiele miesięcy nie niszczy zgłoszonych wcześniej odpisów na konkretne dni."
+        q: "Dlaczego przy odwoływaniu w oknie „Zmień dane” część dni jest nieaktywna?",
+        a: "Nie można odwołać posiłku w dniu, w którym uczeń nie miał go zaplanowanego albo w dniu wolnym od szkoły. Takie pola są zablokowane automatycznie."
       }
     ]
   },
   {
     id: "odwolywanie-po-klasach",
     number: "05",
-    title: "Masowe odwoływanie obiadów dla klas (Wycieczki i wyjścia)",
-    shortTitle: "Wycieczki i całe klasy",
-    category: "Akcje masowe",
+    title: "Odwoływanie obiadów dla całych klas",
+    shortTitle: "Odwoływanie po klasach",
+    category: "Codzienna praca",
     iconName: "Bus",
-    description: "Cała klasa wyjeżdża na wycieczkę szkolną? Odwołaj obiady wszystkim uczniom danej klasy jednym kliknięciem z zachowaniem wierności planu.",
-    content: `Gdy cała klasa wyjeżdża na wycieczkę szkolną lub wyjście edukacyjne, dawniej intendent musiał otwierać kartę każdego dziecka z osobna i ręcznie kasować posiłek. W **Dinner App** zrobisz to grupowo w kilka sekund:
+    description: "Grupowe odwoływanie i przywracanie posiłków dla wybranej klasy (np. na wycieczkę, wyjście edukacyjne lub rekolekcje).",
+    content: `### Kiedy używać tego modułu
+Moduł **🏫 Zmień dane po klasach** (dostępny na górnym pasku w widoku **Dane zbiorcze**) pozwala w jednym miejscu odwołać obiady wszystkim uczniom wybranej klasy w jednym dniu lub w kilku wybranych dniach miesiąca – bez otwierania karty każdego dziecka z osobna.
 
-### 1. Błyskawiczne odwoływanie grupowe i podgląd zapotrzebowania
-- **Dedykowany moduł dla klas**: Pozwala jednym kliknięciem odwołać obiady dla całej wybranej klasy (np. *klasa 4b*) w określonym dniu lub przedziale dat (np. 3-dniowa wycieczka szkolna).
-- **Podgląd zapotrzebowania**: Przy każdym dniu kalendarza widoczna jest dokładna informacja, ilu uczniów z danej klasy miało w tym dniu zaplanowany obiad.
-- **Przyciski szybkiego działania dla całego miesiąca**: Gotowe przyciski szybkiej akcji **„Odwołaj wszystkie dni”** (odwołuje posiłki dla całej klasy we wszystkich dniach roboczych miesiąca) oraz **„Przywróć wszystkie dni”** (cofa masowe odwołania za jednym razem).
+### Wybór klasy i dni nieobecności
+- **Lista klas po lewej**: Wszystkie klasy ułożone alfabetycznie wraz z liczbą przypisanych uczniów.
+- **Lista dni miesiąca po prawej**: Przy każdym dniu roboczym widać, ilu uczniów z tej klasy ma zaplanowany obiad (np. *„14 uczniów ma zaplanowane obiady”*).
+  - Jeśli nikt z klasy nie ma w danym dniu zaplanowanego posiłku (*„Brak zaplanowanych obiadów”*), pole odwołania jest zablokowane.
+  - Dni wolne od szkoły są nieaktywne i pomijane.
+  - Dzień wyświetla się jako już odwołany tylko wtedy, gdy **wszyscy** uczniowie tej klasy mający tego dnia plan mają go odwołany.
+- **Przyciski szybkiej akcji**:
+  - **Odwołaj wszystkie dni** – zaznacza wszystkie dni robocze w miesiącu dla wybranej klasy.
+  - **Przywróć wszystkie dni** – odznacza wszystkie dni robocze w miesiącu.
 
-### 2. Sprawiedliwe rozliczenie i wierność planu
-- **Dokładnie według planu dziecka**: Odwołanie rejestrowane jest wyłącznie u tych dzieci z klasy, które faktycznie miały na ten dzień zaplanowany posiłek – odwoływane jest dokładnie to, co było zaplanowane (zupy i/lub drugie dania), a ich rachunek miesięczny zostaje automatycznie pomniejszony.
-- **Pełne bezpieczeństwo**: Uczniowie niekorzystający ze stołówki pozostają nienaruszeni, dni wolne od szkoły są automatycznie pomijane, a podwójne odwołanie tego samego posiłku jest niemożliwe.`,
+### Jak działają zapisane odwołania
+Zmiany widać na żywo przed zapisaniem, a wprowadza się je jednym kliknięciem przycisku **Zapisz odwołania**:
+- **Wierność planu każdego dziecka**: Program odwołuje dokładnie to, co dane dziecko miało zaplanowane (jeśli miało tylko zupę – odwoła tylko zupę; jeśli pełny obiad – odwoła oba dania). Plan posiłków pozostaje nietknięty, zmieniają się tylko odwołania i kwota do zapłaty.
+- **Brak podwójnych odwołań**: Nie da się odwołać tego samego posiłku dwa razy – ponowne odznaczenie dnia po prostu przywraca posiłek.
+- **Wyjątki w klasie**: Jeśli 1–2 dzieci z klasy nie jedzie na wycieczkę i zostaje na obiedzie, po odwołaniu całej klasy wejdź w tabelę tego ucznia i skasuj mu odwołanie z danego dnia.
+
+> ⚠️ **Ważne przy przywracaniu dnia**: Odznaczenie dnia (lub użycie przycisku **Przywróć wszystkie dni**) cofa w tym dniu odwołania u wszystkich uczniów wybranej klasy – również te, które mogły zostać wpisane wcześniej ręcznie z powodu choroby. Używaj tej opcji świadomie.`,
     screenshots: [
       {
         src: "/screenshots/Zrzut ekranu 2026-09-21 114037.png",
@@ -310,50 +389,54 @@ Bezpośrednio pod tabelą ewidencji obiadów każdego ucznia znajduje się przyc
       }
     ],
     steps: [
-      "Przejdź do widoku „Dane zbiorcze” i kliknij niebieski przycisk „Zmień dane po klasach”.",
-      "Z listy po lewej stronie wybierz klasę, która wyjeżdża na wycieczkę.",
-      "Zaznacz dni nieobecności klasy w kalendarzu (lub użyj przycisków szybkiej akcji „Odwołaj wszystkie dni” / „Przywróć wszystkie dni”).",
-      "Kliknij „Zapisz odwołania” – program automatycznie naniesie odpisy u wszystkich uczniów tej klasy posiadających w te dni zaplanowany posiłek."
+      "Przejdź do widoku „Dane zbiorcze” (przycisk w lewym panelu) i kliknij „🏫 Zmień dane po klasach” na górnym pasku.",
+      "Wybierz odpowiednią klasę z listy po lewej stronie.",
+      "Zaznacz dni nieobecności klasy (albo kliknij „Odwołaj wszystkie dni” / „Przywróć wszystkie dni”).",
+      "Kliknij „Zapisz odwołania” – program automatycznie naniesie odpisy u wszystkich uczniów tej klasy, którzy mieli zaplanowane obiady."
     ],
     faq: [
       {
         q: "Co jeśli jedno dziecko z klasy ma wykupione tylko zupy, a inne pełne obiady?",
-        a: "Program zachowuje pełną wierność planu – każdemu dziecku z klasy odwołuje dokładnie te składniki posiłku (zupę i/lub drugie danie), które miało zaplanowane w danym dniu."
+        a: "Każdemu uczniowi odwołane zostanie dokładnie to, co miał zaplanowane na dany dzień – bez ręcznego sprawdzania."
       },
       {
-        q: "Co jeśli dwoje dzieci z tej klasy nie jedzie na wycieczkę i zostaje w świetlicy na obiedzie?",
-        a: "Po grupowym odwołaniu dla całej klasy wystarczy wejść w kartę tego konkretnego ucznia i jednym kliknięciem przywrócić mu obiad na ten dzień."
+        q: "Co zrobić, jeśli dwoje dzieci z klasy nie jedzie na wycieczkę i zje obiad w szkole?",
+        a: "Najpierw odwołaj dzień dla całej klasy, a potem otwórz na liście po lewej te dwoje dzieci i usuń u nich odwołanie w tym jednym dniu."
       },
       {
-        q: "Co zrobić, gdy wycieczka została odwołana z powodu pogody?",
-        a: "Otwórz okno odwoływania po klasach, wybierz klasę, odznacz dni wycieczki (lub kliknij „Przywróć wszystkie dni”) i zapisz zmiany."
+        q: "Jak cofnąć odwołanie, gdy wycieczka została przełożona?",
+        a: "Otwórz „Zmień dane po klasach”, wybierz klasę, odznacz dany dzień i kliknij „Zapisz odwołania”."
       }
     ]
   },
   {
     id: "dane-zbiorcze-kuchnia",
     number: "06",
-    title: "Zestawienie zbiorcze dla kuchni, diety i historia zmian",
+    title: "Dane zbiorcze dla kuchni i filtr diet",
     shortTitle: "Dane zbiorcze i diety",
     category: "Kuchnia i raporty",
     iconName: "ChefHat",
-    description: "Codzienne zapotrzebowanie kuchni na żywo, błyskawiczne filtrowanie tabeli według diet żywieniowych oraz zbiorcza historia zmian posiłków dla całej szkoły.",
-    content: `Kluczowe narzędzie codziennej pracy intendenta, personelu kuchennego i magazynu. Widok **„Dane zbiorcze”** gromadzi całościowe zapotrzebowanie placówki oraz pozwala jednym kliknięciem filtrować posiłki według diet żywieniowych:
+    description: "Podgląd łącznej liczby posiłków dla całej szkoły, filtrowanie tabeli według wybranej diety oraz zbiorcza historia zmian.",
+    content: `### Widok zapotrzebowania całej szkoły
+Przycisk **Dane zbiorcze** w lewym panelu wyświetla łączną liczbę posiłków dla wszystkich uczniów i pracowników placówki w wybranym miesiącu.
+- Układ tabeli jest taki sam jak u pojedynczego ucznia (dni robocze, rozbicie na zupę i II danie, przypięte kolumny boczne, podsumowanie **Razem** po prawej).
+- Komórki w tym widoku są **tylko do odczytu** – niczego nie zmienisz tu przypadkiem.
+- W wierszu **Wykonane** (zielonym) widać dokładną liczbę zup i drugich dań do wydania każdego dnia po uwzględnieniu odwołań i dni wolnych.
 
-### 1. Widok „Dane zbiorcze” i filtrowanie według diety w oknie głównym
-- **Zapotrzebowanie całej placówki**: Domyślnie widok prezentuje zapotrzebowanie kuchni na posiłki dla wszystkich podopiecznych i pracowników szkoły (\`Dane zbiorcze (wszyscy)\`).
-- **Interaktywny wybór tabeli i diety**: Przycisk danych zbiorczych w prawym górnym rogu jest estetyczną, rozwijaną listą umożliwiającą błyskawiczne przełączenie widoku na konkretną dietę (np. \`Dieta: Wegetariańska\`, \`Dieta: Bezglutenowa\`, \`Dieta: Bezmleczna\`, \`Dieta: Brak\` itd.).
-- **Automatyczne przeliczanie tabeli na żywo**: Po wskazaniu diety tabela ewidencji natychmiast ładuje się na nowo, wyświetlając dzienne liczby zaplanowanych, odwołanych i wykonanych zup oraz drugich dań **wyłącznie dla uczniów i pracowników korzystających z danej diety**.
-- **Dynamiczny nagłówek i licznik osób**: Belka tytułowa tabeli aktualizuje nazwę (np. \`Ewidencja obiadów - Dane zbiorcze (Dieta: Wegetariańska)\`) oraz podaje dokładną liczbę osób na wybranej diecie (np. \`Osób na diecie: 8 (z 120)\`).
-- **Spójny eksport do Excela**: Przy włączonym filtrze diety przycisk *„Eksport danych”* generuje zestawienie ograniczone wyłącznie do wybranej diety, co ogromnie ułatwia kuchni wydawanie posiłków specjalnych oraz zakupy produktów magazynowych.
+### Filtrowanie według diety
+W prawym górnym rogu widoku zbiorczego znajduje się rozwijana lista wyboru diety:
+- Domyślnie wybrana jest opcja **📊 Dane zbiorcze (wszyscy)** – pokazuje łączną liczbę porcji dla całej szkoły.
+- Wybranie konkretnej diety (np. **🥗 Dieta: Bezglutenowa**, **Dieta: Wegetariańska**, **Dieta: Brak**) natychmiast przelicza całą tabelę wyłącznie dla osób korzystających z tej diety.
+- Nagłówek tabeli aktualizuje nazwę i wyświetla licznik osób, np. \`Osób na diecie: 8 (z 120)\`.
+- **Spójny eksport do Excela**: Jeśli przy włączonym filtrze diety klikniesz **Eksport danych**, wygenerowany plik Excel będzie zawierał wyłącznie osoby na wybranej diecie.
 
-### 2. Zbiorcza historia zmian posiłków (Dla wszystkich uczniów)
-Bezpośrednio pod tabelą danych zbiorczych znajduje się dedykowany przycisk **„Zobacz historię zmian”**, który otwiera przejrzyste zestawienie wszystkich modyfikacji planu posiłków w danym miesiącu:
-- **Zbiorczy wiersz szkolny (Łączny bilans placówki)**: Na samej górze okna prezentowane jest całościowe podsumowanie zmian dla całej szkoły, pokazujące łączną liczbę zup i drugich dań dodanych oraz odjętych w danym miesiącu.
-- **Kluczowa zasada zwięzłości (Suma zamiast pojedynczych dni)**: Każdy uczeń posiada w tabeli dokładnie jeden wiersz z sumą netto wprowadzonych zmian: \`Imię i nazwisko\`, \`Zupy (+ / -)\` oraz \`Drugie dania (+ / -)\`.
-- **Automatyczne filtrowanie osób**: W tabeli widoczne są **wyłącznie te osoby, u których w danym miesiącu nastąpiła jakakolwiek modyfikacja planu posiłków** (uczniowie bez zmian nie zaciemniają widoku).
-- **Wyszukiwarka na żywo (po nazwisku lub klasie)**: Błyskawiczne filtrowanie listy zmian z dynamicznym licznikiem znalezionych osób.
-- **Pełna interaktywność**: Dwukrotne kliknięcie w wiersz danego ucznia otwiera jego szczegółową, chronologiczną historię zmian z dokładnymi znacznikami czasu.`,
+### Zbiorcza historia zmian
+Pod tabelą danych zbiorczych znajduje się przycisk **🕒 Zobacz historię zmian**. Otwiera on zbiorczy wykaz wszystkich korekt planu posiłków wykonanych w bieżącym miesiącu w całej szkole:
+- **Wiersz szkolny na górze**: Pokazuje łączny bilans dodanych i usuniętych zup oraz drugich dań w całej placówce oraz liczbę osób ze zmianami.
+- **Jeden wiersz na osobę**: Dla każdego ucznia wyświetla się skrócona suma netto (\`Imię i nazwisko\`, \`Zupy (+ / −)\`, \`Drugie dania (+ / −)\`), bez rozbijania na pojedyncze dni.
+- **Tylko osoby ze zmianami**: Uczniowie, u których nic się nie zmieniło, nie są pokazywani na liście.
+- **Wyszukiwarka**: Pozwala szybko przefiltrować listę po nazwisku lub klasie.
+- **Podgląd szczegółów**: **Dwukrotne kliknięcie** wiersza wybranej osoby otwiera jej szczegółową, chronologiczną historię zmian z dokładnymi datami i godzinami.`,
     screenshots: [
       {
         src: "/screenshots/Zrzut ekranu 2026-09-21 113544.png",
@@ -361,66 +444,118 @@ Bezpośrednio pod tabelą danych zbiorczych znajduje się dedykowany przycisk **
       }
     ],
     steps: [
-      "Kliknij rozwijany przycisk „Dane zbiorcze” w prawym górnym rogu okna.",
-      "Wybierz „Dane zbiorcze (wszyscy)”, aby sprawdzić łączną liczbę zup i drugich dań do przygotowania na dany dzień.",
-      "Aby sprawdzić zapotrzebowanie na posiłki specjalne, wybierz z tej samej listy konkretną dietę (np. „Dieta: Bezglutenowa”) – tabela i licznik osób przeliczą się natychmiast.",
-      "Kliknij przycisk „Zobacz historię zmian” pod tabelą zbiorczą, aby zobaczyć bilans korekt posiłków w całej szkole (dwukrotne kliknięcie w ucznia pokaże jego szczegóły)."
+      "Kliknij przycisk „Dane zbiorcze” w lewym panelu nad listą uczniów.",
+      "Odczytaj dzienne liczby zup i drugich dań do przygotowania przez kuchnię (wiersz Wykonane).",
+      "Aby sprawdzić porcje specjalne, rozwiń listę w prawym górnym rogu i wybierz konkretną dietę – tabela i licznik osób przeliczą się od razu.",
+      "Kliknij „🕒 Zobacz historię zmian” pod tabelą, aby sprawdzić bilans korekt w całej szkole (dwukrotne kliknięcie osoby pokaże jej szczegóły)."
     ],
     faq: [
       {
-        q: "Jak szybko sprawdzić, ile obiadów bezmlecznych lub bezglutenowych musi przygotować kuchnia w danym dniu?",
-        a: "Kliknij rozwijany przycisk „Dane zbiorcze” w prawym górnym rogu i wybierz interesującą Cię dietę z listy. Tabela natychmiast pokaże dzienną liczbę zup i drugich dań wyłącznie dla osób na tej diecie."
+        q: "Jak szybko sprawdzić, ile obiadów bezglutenowych lub wegetariańskich trzeba dziś wydać?",
+        a: "W widoku „Dane zbiorcze” rozwiń listę w prawym górnym rogu i wybierz nazwę diety. Tabela natychmiast pokaże liczbę porcji wyłącznie dla osób na tej diecie."
       },
       {
-        q: "Czy mogę wyeksportować do Excela zestawienie obejmujące tylko jedną wybraną dietę?",
-        a: "Tak! Gdy w widoku danych zbiorczych włączysz filtr wybranej diety i klikniesz „Eksport danych”, wygenerowany arkusz Excel będzie zawierał wyłącznie osoby korzystające z tej diety."
+        q: "Czy mogę wyeksportować do Excela listę tylko dla jednej diety?",
+        a: "Tak. Wybierz tę dietę w filtrze w prawym górnym rogu, a następnie kliknij „Eksport danych”."
       },
       {
-        q: "Czy w zbiorczej historii zmian wyświetlani są wszyscy uczniowie szkoły?",
-        a: "Nie – aby zachować maksymalną czytelność, tabela wyświetla wyłącznie tych uczniów, u których w danym miesiącu faktycznie zmieniono plan posiłków. Dwukrotne kliknięcie w wiersz ucznia otwiera pełny dziennik jego zmian."
+        q: "Dlaczego w zbiorczej historii zmian nie widać wszystkich uczniów szkoły?",
+        a: "Dla przejrzystości program pokazuje tam wyłącznie osoby, u których w danym miesiącu faktycznie zmieniono plan posiłków."
       }
     ]
   },
   {
     id: "seryjna-wysylka-email",
     number: "07",
-    title: "Centrum powiadomień i korespondencji e-mail z rodzicami",
-    shortTitle: "Seryjna wysyłka e-mail",
-    category: "Komunikacja i rozliczenia",
+    title: "Wiadomości e-mail i edytor szablonów",
+    shortTitle: "E-mail i szablony",
+    category: "Wiadomości e-mail",
     iconName: "Mail",
-    description: "Indywidualna i masowa wysyłka rozliczeń do rodziców, inteligentne wyliczanie kwot i terminów płatności oraz 3 bezpieczne kanały pocztowe (Outlook, SMTP, Microsoft 365).",
-    content: `Ręczne przepisywanie kwot i pisanie setek wiadomości co miesiąc zabierało intendentom wiele godzin. **Dinner App** automatyzuje zarówno pojedynczą korespondencję, jak i masowy mailing do całej szkoły:
+    description: "Wysyłka pojedyncza i seryjna do rodziców, tworzenie i edycja własnych szablonów wiadomości, wstawianie znaczników oraz konfiguracja poczty.",
+    content: `### Wysyłka pojedyncza do rodzica
+Okno pojedynczej wiadomości otworzysz na dwa sposoby: przyciskiem **✉️ Wyślij e-mail** na górnym pasku (gdy wybrany jest uczeń) albo przyciskiem **✉️ Napisz wiadomość** w profilu ucznia.
 
-### 1. Indywidualna wysyłka e-mail do rodzica
-- **Wygodne uruchomienie**: Z poziomu paska narzędziowego (**\`✉️ Wyślij e-mail\`**) lub bezpośrednio z profilu dziecka przyciskiem **\`✉️ Napisz wiadomość\`** obok pola adresu e-mail.
-- **Inteligentne wyliczenie kwoty do zapłaty**: Kwota bazuje na posiłkach faktycznie wykonanych (wydanych), a w sytuacji, gdy w danym miesiącu wykonanie wynosi zero (np. rozliczenie wysyłane z góry przed końcem miesiąca), program automatycznie podstawia kwotę z posiłków zaplanowanych.
-- **Dynamiczny termin płatności**: Program wyznacza datę na podstawie dnia zdefiniowanego w Ustawieniach (np. do 10. dnia miesiąca); jeśli dzień ten w danym miesiącu już minął, aplikacja automatycznie podpowiada bezpieczny termin **7 dni od dnia bieżącego**.
-- **4 gotowe wzory wiadomości**:
-  1. *Zbliżający się termin płatności* (standardowe przypomnienie).
-  2. *Powiadomienie o zaległej płatności* (upomnienie o przekroczeniu terminu).
-  3. *Miesięczne rozliczenie obiadów* (pełne zestawienie wydanych posiłków, odwołań i kwot).
-  4. *Własna wiadomość* (dowolna treść z automatycznym nagłówkiem i podpisem).
-- Możliwość swobodnej edycji tematu i treści przed wysłaniem, przycisk **\`🔄 Resetuj treść\`** przywracający oryginalne brzmienie wzoru oraz automatyczne zapisanie wpisanego adresu e-mail do profilu ucznia w bazie (również w trybie Outlook).
+#### Automatyczna kwota i termin płatności
+Program sam uzupełnia dane wybranego dziecka i miesiąca:
+- **Kwota do zapłaty**: Liczona jest z posiłków wykonanych (wydanych). Jeśli w danym miesiącu wykonanie wynosi jeszcze 0 zł (np. rozliczenie wysyłane z góry), program automatycznie podstawia kwotę za posiłki zaplanowane.
+- **Termin płatności**: Wyznaczany jest na podstawie dnia ustawionego w Ustawieniach (np. 10. dzień miesiąca). Jeśli ten dzień w bieżącym miesiącu już minął, program sam podpowiada termin **za 7 dni od dziś**.
+- Przed wysłaniem możesz dowolnie poprawić temat i treść, a przycisk **🔄 Resetuj** przywraca oryginalny tekst wybranego szablonu. Wiadomość wysyłana jest jako czysty tekst.
 
-### 2. Masowa wysyłka powiadomień (Hurtowy mailing do wszystkich rodziców)
-- **Wygodne filtry i szybki wybór**: Wybór konkretnej klasy (w tym opcja *„Brak klasy”*), wyszukiwanie po nazwisku lub e-mailu, filtr *„Tylko z adresem e-mail”* oraz przyciski: *Zaznacz wszystkich*, *Odznacz wszystkich*, *Zaznacz tylko z e-mailem*.
-- **Edytor wzoru masowego ze znacznikami**: Możliwość dostosowania treści szablonu z automatyczną zamianą znaczników (\`[nazwisko i imię ucznia]\`, \`[kwota do zapłaty]\`, \`[termin płatności]\`, \`[numer konta]\`, \`[liczba wydanych posiłków]\`) oraz przycisk **\`🔄 Resetuj wzór\`**.
-- **Wysyłka w tle i ochrona antyspamowa**: Masowa wysyłka realizowana jest w pełni automatycznie przez protokół SMTP lub chmurę Microsoft 365 z krótkimi przerwami zapobiegającymi blokadom antyspamowym serwera (program Outlook jest zarezerwowany dla wysyłki pojedynczej).
-- **Pasek postępu i podgląd na żywo**: Licznik postępu (np. \`45 / 120\`), bieżący status w wierszu każdego ucznia (*Oczekuje*, *Wysyłanie...*, *✓ Wysłano*, *❌ Błąd* z dymkiem wyjaśniającym przyczynę, *Pominięto (brak e-maila)*) oraz przycisk **„Przerwij wysyłanie”** pozwalający bezpiecznie zatrzymać proces w dowolnym momencie.
+#### Wiele adresów e-mail dla jednego ucznia
+- W polu odbiorcy możesz wpisać kilka adresów **oddzielonych średnikiem (\`;\`)**, np. \`mama@poczta.pl; tata@poczta.pl\`.
+- Program sam usuwa zbędne spacje i duplikaty oraz wysyła wiadomość na wszystkie wpisane adresy (działa przez SMTP, Microsoft 365 i Outlook).
+- Jeśli w oknie wysyłki wpiszesz lub poprawisz adres e-mail, program **automatycznie zapisze go w profilu ucznia** (także w trybie Outlook).
 
-### 3. Dwa główne tryby i trzy kanały wysyłki poczty
-1. **Tryb Półautomatyczny (Microsoft Outlook zainstalowany na komputerze)**:
-   - Aplikacja przygotowuje wiadomość i otwiera program Microsoft Outlook z wypełnionym odbiorcą, tematem i wyliczoną kwotą – bez wpisywania haseł do skrzynki w programie (100% bezpieczeństwa dla kont Office 365).
-   - Przycisk **„Sprawdź domyślny program pocztowy w systemie Windows”** otwierający systemowe ustawienia aplikacji.
-   - **Maksymalna przejrzystość**: W tym trybie opcje IMAP oraz BCC są automatycznie ukryte, ponieważ Outlook sam archiwizuje wysłaną pocztę.
-2. **Tryb W Pełni Automatyczny (Wysyłka w tle: SMTP lub Microsoft 365)**:
-   - **Bezpośrednia wysyłka ze szkolnej skrzynki (SMTP)**: Tradycyjny protokół pocztowy (np. Gmail z 16-znakowym hasłem aplikacji, poczta w domenie szkoły, home.pl, nazwa.pl) z obsługą portów TLS/SSL.
-   - **Chmura Microsoft 365 (Microsoft Graph API)**: Nowoczesna wysyłka z wykorzystaniem kluczy aplikacji (*Tenant ID*, *Client ID*, *Client Secret*) z portalu Microsoft Entra (Azure AD) bez używania osobistego hasła intendenta.
+### Wysyłka seryjna (masowa)
+Dostępna w widoku **Dane zbiorcze** po kliknięciu **✉️ Wyślij e-mail seryjnie**. Pozwala wysłać spersonalizowane wiadomości do całej szkoły lub wybranej klasy naraz.
 
-### 4. Archiwizacja, bezpieczeństwo i ściśle lokalna konfiguracja poczty
-- **Ściśle lokalne przechowywanie danych logowania**: Wszystkie hasła, loginy, ustawienia SMTP/IMAP oraz klucze Microsoft 365 są zapisywane **wyłącznie lokalnie na danym komputerze** (\`%LOCALAPPDATA%\\Dinner_App\\email_config.json\`). **Nigdy nie są wysyłane do bazy danych** (ani PostgreSQL, ani SQLite), dzięki czemu prywatne hasła intendenta nie są widoczne dla innych pracowników w sieci.
-- **Zapis w folderze „Wysłane” (IMAP) i automatyczne wyprowadzanie hosta**: Program potrafi automatycznie zapisać kopię każdej wysłanej wiadomości (pojedynczej i masowej) w folderze *Elementy wysłane* na serwerze jako przeczytaną. Jeśli nie podano osobnego serwera IMAP, aplikacja sama wyprowadza jego adres z hosta SMTP (np. \`smtp.szkola.pl\` ➔ \`imap.szkola.pl\`).
-- **Ukryta kopia (BCC / UDW)**, konfigurowalny podpis nadawcy (domyślnie *„Stołówka Szkolna”*) oraz **wbudowane przyciski testowe** dla połączenia SMTP i Microsoft 365.`,
+#### Filtrowanie i zaznaczanie odbiorców
+- **Filtr klasy**: Lista wszystkich klas oraz opcja **„Brak klasy”**.
+- **Wyszukiwarka**: Szuka po nazwisku ucznia lub adresie e-mail.
+- **Tylko z adresem e-mail**: Ukrywa osoby bez wpisanego adresu (osoby z adresem są domyślnie zaznaczone; przy braku adresu widać ostrzeżenie \`⚠️ Brak adresu e-mail\`).
+- **Przyciski szybkiego wyboru**: **Zaznacz wszystkich**, **Odznacz wszystkich**, **Zaznacz tylko z e-mailem**. Przyciski działają na aktualnie widoczną (przefiltrowaną) listę, a licznik pokazuje, ile wiadomości zostanie wysłanych.
+
+#### Pasek postępu i statusy wysyłki
+- Podczas wysyłania widać pasek postępu (np. \`Wysyłanie 45 z 120: Kowalski Jan…\`) oraz status przy każdym uczniu: \`Oczekuje\`, \`Wysyłanie...\`, \`✓ Wysłano\`, \`❌ Błąd\` (po najechaniu myszką widać dokładną przyczynę błędu) lub \`Pominięto (brak e-maila)\`.
+- Program robi krótkie przerwy między wiadomościami, aby serwer pocztowy nie zablokował wysyłki jako spamu.
+- W każdej chwili możesz bezpiecznie zatrzymać wysyłkę przyciskiem **Przerwij wysyłanie**.
+
+> 💡 Wysyłka seryjna działa wyłącznie w trybach automatycznych (**SMTP** lub **Microsoft 365**). Program **Outlook** jest przeznaczony wyłącznie do wysyłki pojedynczej.
+
+### Edytor szablonów wiadomości
+W oknie wysyłki (zarówno pojedynczej, jak i seryjnej) tuż obok listy wyboru szablonu znajduje się przycisk **✏️ Edytuj szablony**. Przełącza on bieżące okno w wbudowany **Edytor szablonów wiadomości** (do wysyłki wracasz przyciskiem **◀ Powrót do wysyłki**).
+
+[[screenshot:edytor_szablonow_email]]
+
+#### Gotowe wzory, tworzenie nowych i edycja starych
+Domyślnie program zawiera 4 gotowe szablony: **Zbliżający się termin płatności**, **Powiadomienie o zaległej płatności**, **Miesięczne rozliczenie obiadów** oraz **Własna wiadomość**. Możesz je dowolnie zmieniać oraz dodawać własne:
+- **Tworzenie nowego szablonu**: Kliknij **+ Nowy szablon** w lewym panelu, wybierz ikonę, wpisz nazwę (widoczną na liście wyboru), wzór tematu oraz wzór treści, a następnie kliknij **💾 Zapisz zmiany**.
+- **Edycja istniejącego szablonu**: Wybierz szablon z listy po lewej stronie, popraw jego nazwę, ikonę, temat lub treść i kliknij **💾 Zapisz zmiany**.
+- **Usuwanie szablonu**: Przycisk **🗑 Usuń szablon** kasuje wybrany wzór po potwierdzeniu (program nie pozwoli usunąć ostatniego szablonu na liście).
+- **Przywracanie fabrycznych wzorów**: Przycisk **🔄 Przywróć domyślne** w prawym górnym rogu przywraca oryginalny zestaw 4 szablonów (po potwierdzeniu).
+- **Ochrona niezapisanych zmian**: Jeśli zmienisz tekst szablonu i spróbujesz przejść do innego wzoru albo wrócić do wysyłki bez zapisania, program zapyta, czy zapisać zmiany.
+- **Trwały zapis w bazie**: Wszystkie szablony zapisują się w bazie danych (SQLite lub PostgreSQL), są od razu dostępne w wysyłce pojedynczej i seryjnej, a także przenoszone w narzędziu **Przenieś dane**.
+
+#### Znaczniki automatyczne i podpowiedzi (Tab)
+Znaczniki w nawiasach kwadratowych to pola, które program **sam podmienia** na właściwe dane ucznia przed wysłaniem wiadomości. Wszystkie rozpoznane znaczniki są wyróżnione w tekście wyraźnym **kolorem niebiesko-fioletowym (indygo)**, więc od razu odróżniają się od zwykłego tekstu.
+
+Jak najszybciej wstawić znacznik podczas pisania tematu lub treści?
+1. **Kliknięciem** – w edytorze szablonów kliknij wybrany znacznik na dolnym pasku *„Dostępne znaczniki automatyczne”*.
+2. **Z klawiatury (klawisz \`Tab\`)** – wpisz znak \`[\` (albo początek nazwy, np. \`[kw\`, \`[naz\`, \`[mies\` – działa też bez polskich znaków!). Przy kursorze pojawi się lista podpowiedzi; naciśnij \`Tab\` lub \`Enter\`, aby wstawić wybrany znacznik (strzałkami \`↑\`/\`↓\` zmienisz pozycję, a \`Esc\` zamknie listę).
+
+| Znacznik | Co program wstawi automatycznie |
+|---|---|
+| \`[nazwisko i imię ucznia]\` | Nazwisko i imię dziecka |
+| \`[klasa]\` | Klasa ucznia (lub „brak klasy”) |
+| \`[miesiąc]\` | Wybrany miesiąc rozliczeniowy |
+| \`[kwota do zapłaty]\` | Wyliczona kwota w zł |
+| \`[termin płatności]\` | Wyznaczona data płatności |
+| \`[numer konta]\` | Numer konta bankowego szkoły z Ustawień |
+| \`[podpis nadawcy]\` | Podpis nadawcy z Ustawień (domyślnie *Stołówka Szkolna*) |
+| \`[liczba wydanych posiłków]\` | Łączna liczba wydanych zup i drugich dań |
+| \`[zupy wydane]\` / \`[drugie dania wydane]\` | Osobna liczba wydanych zup oraz drugich dań |
+| \`[liczba odwołanych posiłków]\` | Łączna liczba odwołanych posiłków |
+| \`[zupy odwołane]\` / \`[drugie dania odwołane]\` | Osobna liczba odwołanych zup oraz drugich dań |
+
+### Tryby wysyłki poczty (Outlook, SMTP, Microsoft 365)
+Sposób wysyłki konfiguruje się w **Ustawieniach → Ustawienia wiadomości e-mail**:
+
+#### Tryb półautomatyczny – Microsoft Outlook
+- Program otwiera zainstalowany na komputerze Microsoft Outlook z gotowym odbiorcą, tematem i wyliczoną treścią – wystarczy kliknąć „Wyślij” w Outlooku.
+- Nie trzeba wpisywać haseł ani adresów serwerów pocztowych. Opcje IMAP i kopii BCC są ukryte, ponieważ Outlook sam zapisuje wysłane wiadomości.
+- Przycisk **„Sprawdź domyślny program pocztowy w systemie Windows”** ułatwia sprawdzenie ustawień systemu.
+
+#### Tryb automatyczny – SMTP i Microsoft 365
+Wysyła wiadomości w tle (pojedynczo i seryjnie) bez otwierania programu pocztowego:
+- **Protokół SMTP**: Działa z pocztą szkolną, Gmail (wymaga 16-znakowego hasła aplikacji Google), home.pl, nazwa.pl itp. Wpisuje się host, port, adres e-mail, hasło (z ikoną podglądu 👁) i szyfrowanie SSL/TLS.
+- **Microsoft 365 (Graph API)**: Wysyłka ze szkolnego konta Microsoft 365 za pomocą kluczy aplikacji (*Tenant ID*, *Client ID*, *Client Secret* z uprawnieniem \`Mail.Send\`) – bez podawania osobistego hasła intendenta.
+- **Przyciski testowe**: Przed wysyłką do rodziców kliknij **Wyślij e-mail testowy** lub **Wyślij test przez Microsoft 365**, aby sprawdzić poprawność ustawień.
+
+### Kopie wysłanych wiadomości i bezpieczeństwo haseł
+- **Zapis w folderze „Wysłane” (IMAP)**: W trybie automatycznym program domyślnie zapisuje kopię każdej wysłanej wiadomości na serwerze pocztowym w folderze *Elementy wysłane* (jako przeczytaną). Jeśli nie wpiszesz osobnego adresu serwera IMAP, program wyprowadzi go sam z adresu SMTP (np. \`smtp.szkola.pl\` → \`imap.szkola.pl\`).
+- **Ukryta kopia (BCC / UDW)**: Opcja przesyłająca ukrytą kopię każdej wiadomości na Twoją skrzynkę – przydatna, jeśli szkolny serwer nie obsługuje IMAP.
+- **Podpis nadawcy**: Pole *„Nazwa nadawcy / Twój podpis”* wstawiane automatycznie na końcu wiadomości.
+- **Ściśle lokalne i szyfrowane hasła**: Hasło poczty oraz klucze Microsoft 365 zapisywane są **wyłącznie lokalnie na tym komputerze** w pliku \`%USERPROFILE%\\Dinner_App\\email_config.json\` i automatycznie **szyfrowane mechanizmem systemu Windows**. Nigdy nie trafiają do bazy danych – inni pracownicy w sieci nie mają do nich dostępu.`,
     screenshots: [
       {
         src: "/screenshots/Zrzut ekranu 2026-09-21 114642.png",
@@ -432,61 +567,72 @@ Bezpośrednio pod tabelą danych zbiorczych znajduje się dedykowany przycisk **
         size: "small"
       }
     ],
+    inlineScreenshots: {
+      edytor_szablonow_email: {
+        src: "/screenshots/edytor_szablonow_email.jpg",
+        caption: "Edytor szablonów wiadomości – tworzenie nowych wzorów, edycja treści i wstawianie znaczników automatycznych"
+      }
+    },
     steps: [
-      "Aby wysłać wiadomość do jednego rodzica, kliknij „✉️ Napisz wiadomość” w profilu ucznia; aby uruchomić wysyłkę hurtową, kliknij „Wyślij e-mail” na górnym pasku w widoku zbiorczym.",
-      "W wysyłce masowej przefiltruj odbiorców (np. po klasie lub przyciskiem „Zaznacz tylko z e-mailem”).",
-      "Wybierz wzór wiadomości, sprawdź automatycznie wyznaczony termin płatności i w razie potrzeby dostosuj treść (lub użyj „🔄 Resetuj wzór”).",
-      "Kliknij „Wyślij e-mail” i obserwuj pasek postępu oraz statusy wysyłki na żywo."
+      "Aby wysłać wiadomość do jednego rodzica, kliknij „✉️ Napisz wiadomość” w profilu ucznia. Aby wysłać wiadomości masowo, otwórz „Dane zbiorcze” i kliknij „✉️ Wyślij e-mail seryjnie”.",
+      "Wybierz szablon z listy. Jeśli chcesz zmienić jego treść na stałe lub utworzyć nowy wzór, kliknij „✏️ Edytuj szablony”, wprowadź zmiany (możesz klikać znaczniki na dolnym pasku lub wpisać [ i nacisnąć Tab), zapisz je i kliknij „◀ Powrót do wysyłki”.",
+      "W wysyłce seryjnej wybierz odbiorców za pomocą filtru klasy lub przycisku „Zaznacz tylko z e-mailem”.",
+      "Sprawdź termin płatności i kliknij przycisk wysyłki – w trybie seryjnym obserwuj pasek postępu i statusy na żywo."
     ],
     faq: [
       {
-        q: "Skąd program bierze kwotę do zapłaty, jeśli wysyłam maile na początku miesiąca, gdy posiłki wykonane wynoszą jeszcze 0 zł?",
-        a: "Program działa inteligentnie: jeśli w danym miesiącu wykonanie wynosi zero, automatycznie podstawia do rozliczenia kwotę z posiłków zaplanowanych."
+        q: "Czy własne lub zmienione szablony e-mail trzeba tworzyć osobno dla wysyłki pojedynczej i seryjnej?",
+        a: "Nie. Wszystkie szablony zapisują się w bazie danych i są od razu widoczne zarówno w oknie wysyłki pojedynczej, jak i seryjnej."
       },
       {
-        q: "Czy inni pracownicy podłączeni do wspólnej bazy PostgreSQL zobaczą hasło do mojej skrzynki pocztowej?",
-        a: "Nigdy. Wszystkie hasła i klucze pocztowe są zapisywane wyłącznie lokalnie na Twoim komputerze w pliku email_config.json i nigdy nie trafiają do bazy danych."
+        q: "Co zrobić, jeśli przez pomyłkę zepsuję treść domyślnego szablonu?",
+        a: "W edytorze szablonów kliknij przycisk „🔄 Przywróć domyślne” w prawym górnym rogu – po potwierdzeniu program przywróci oryginalne 4 szablony. Jeśli chcesz cofnąć tylko jednorazową poprawkę przed wysłaniem, użyj przycisku „🔄 Resetuj”."
       },
       {
-        q: "Co się stanie, jeśli domyślny dzień płatności (np. 10. dzień miesiąca) już minął?",
-        a: "Program automatycznie wykryje, że ta data w bieżącym miesiącu już upłynęła, i podpowie bezpieczny termin płatności przypadający za 7 dni od dnia dzisiejszego."
+        q: "Skąd program bierze kwotę do zapłaty na początku miesiąca, gdy posiłki wykonane wynoszą 0 zł?",
+        a: "Jeśli w wybranym miesiącu nie ma jeszcze posiłków wykonanych (0 zł), program automatycznie podstawia kwotę z posiłków zaplanowanych."
+      },
+      {
+        q: "Czy inni pracownicy podłączeni do wspólnej bazy zobaczą hasło do mojej poczty?",
+        a: "Nie. Ustawienia poczty zapisują się wyłącznie na Twoim komputerze (w folderze profilu użytkownika), a hasła i klucze są szyfrowane przez system Windows i nigdy nie trafiają do bazy danych."
       }
     ]
   },
   {
     id: "eksport-excel",
     number: "08",
-    title: "Wielowariantowy eksport raportów do Excela (.xlsx)",
+    title: "Eksport raportów do Excela (.xlsx)",
     shortTitle: "Eksport do Excela",
-    category: "Księgowość i finanse",
+    category: "Kuchnia i raporty",
     iconName: "Download",
     screenshotLayout: "grid",
-    description: "Karty podsumowania kwotowego przed eksportem, raporty indywidualne 1:1 oraz zestawienia zbiorcze z kolorystycznym wyróżnieniem statusów SFCH, MOPS i Pracownik.",
-    content: `Urzędy gmin oraz księgowość szkolna wymagają czytelnych zestawień w arkuszu kalkulacyjnym. **Dinner App** generuje gotowe, sformatowane pliki Excel (\`.xlsx\`) jednym kliknięciem:
-
-### 1. Karty podsumowania kwotowego w oknie eksportu
-Przed wygenerowaniem pliku Excel okno eksportu wyświetla czytelne **karty podsumowania** z dokładną liczbą sztuk oraz łącznymi kwotami w zł dla posiłków:
+    description: "Generowanie gotowych arkuszy Excel (.xlsx) dla pojedynczego ucznia, księgowości oraz kuchni z kolorowym oznaczeniem statusów.",
+    content: `### Karty podsumowania przed eksportem
+Przycisk **📊 Eksport danych** na górnym pasku otwiera okno eksportu. Zanim zapiszesz plik, u góry okna zobaczysz trzy karty podsumowania z liczbą sztuk oraz kwotami w zł dla posiłków:
 - 🔵 **Planowanych**,
 - 🔴 **Odwołanych**,
 - 🟢 **Do zapłaty (Wykonanych)**.
 
-### 2. Trzy warianty raportów do wyboru
-1. **Raport dla pojedynczego ucznia (Wierne odwzorowanie 1:1)**:
-   - Generuje elegancki arkusz Excel będący dokładną kopią karty ewidencyjnej z programu.
-   - Zawiera dane dziecka, klasę, rozbicie na zupę i drugie danie, wiersze *Planowane*, *Odwołane*, *Wykonane*, żółte wyróżnienie dni wolnych oraz podsumowanie kosztów.
+### Trzy rodzaje raportów Excel
+Dostępny rodzaj raportu zależy od tego, czy klikniesz **Eksport danych** w widoku jednego ucznia, czy w widoku **Dane zbiorcze**:
 
-2. **Raport zbiorczy – Podsumowanie łączne (Cała szkoła)**:
-   - Tabela zawierająca wszystkich uczniów i pracowników szkoły w podziale na klasy, z liczbą zjedzonych zup, drugich dań oraz łączną kwotą do zapłaty.
-   - **Kolorystyczne oznaczenie statusów w arkuszu**: komórka z nazwiskiem i imieniem danej osoby w wygenerowanym pliku Excel jest automatycznie wyróżniona kolorem tła odpowiadającym jej statusowi (**zielony dla SFCH**, **pomarańczowy dla MOPS**, **błękitny dla Pracownika**), co ułatwia natychmiastową identyfikację osób z dofinansowaniem lub personelu. Osoby bez przypisanego statusu posiadają standardowe białe tło.
-   - Na dole arkusza znajduje się wiersz podsumowania finansowego i ilościowego całej placówki.
+#### Ewidencja pojedynczego ucznia (1:1)
+- Tworzy arkusz będący wierną kopią tabeli ucznia z programu.
+- Zawiera nazwisko, klasę, miesiąc, podział na zupę i II danie, wiersze *Planowane*, *Odwołane*, *Wykonane*, dni wolne na żółto oraz podsumowanie w kolumnie *Razem*.
+- Program sam podpowiada nazwę pliku, np. \`Kowalski_Jan_09.2026.xlsx\`.
 
-3. **Raport zbiorczy – Szczegółowy rozkład na dni**:
-   - Pełna macierz: osoby w wierszach, wszystkie dni robocze miesiąca w kolumnach z rozbiciem na zupę i drugie danie.
-   - **Wyróżnienie statusów**: analogicznie jak w podsumowaniu łącznym, komórki z nazwiskiem i imieniem posiadają kolorowe tło zgodne ze statusem (*SFCH* / *MOPS* / *Pracownik*).
-   - Oznaczenie dni wolnych oraz dzienne sumy zapotrzebowania na dole tabeli.
+#### Raport zbiorczy – podsumowanie łączne
+- Lista wszystkich osób (ułożona alfabetycznie) z kolumnami: **klasa**, **nazwisko i imię**, **zupa**, **drugie danie**, **razem (zł)**.
+- **Kolory statusów**: Komórka z nazwiskiem jest automatycznie pokolorowana według statusu – **zielony** (SFCH), **pomarańczowy** (MOPS), **niebieski** (Pracownik), białe tło dla pozostałych osób.
+- Na dole tabeli znajduje się wiersz **Łącznie** z sumą posiłków i kwot dla całej placówki.
+- Osoby bez żadnego posiłku w danym miesiącu nie są umieszczane w zestawieniu, a dni wolne są wykluczone z wyliczeń.
 
-### 3. Spójny eksport z filtrem diety
-Jeżeli w głównym oknie programu w widoku *„Dane zbiorcze”* wybrano konkretną dietę żywieniową (np. *Dieta: Bezglutenowa*), przycisk **„Eksport danych”** wygeneruje zestawienie Excel ograniczone wyłącznie do osób korzystających z tej diety.`,
+#### Raport zbiorczy – szczegółowy rozkład na dni
+- Pełna tabela: osoby w wierszach, wszystkie dni robocze miesiąca w kolumnach z podziałem na zupę i drugie danie.
+- Zawiera kolorowe oznaczenia statusów (SFCH / MOPS / Pracownik), żółte kolumny dla dni wolnych, kolumnę *Razem* oraz dzienne sumy na dole arkusza.
+
+### Eksport dla wybranej diety
+Jeżeli w widoku **Dane zbiorcze** włączysz filtr konkretnej diety (np. *Dieta: Bezglutenowa*), kliknięcie **Eksport danych** zapisze raport obejmujący **wyłącznie osoby na tej diecie** (nazwa diety zostanie też automatycznie dopisana do nazwy pliku).`,
     screenshots: [
       {
         src: "/screenshots/eksport_indywidualny_excel.png",
@@ -498,57 +644,72 @@ Jeżeli w głównym oknie programu w widoku *„Dane zbiorcze”* wybrano konkre
       }
     ],
     steps: [
-      "W widoku wybranego ucznia lub w widoku „Dane zbiorcze” kliknij przycisk „Eksport danych”.",
-      "Sprawdź karty podsumowania kwotowego i ilościowego widoczne w górnej części okna eksportu.",
-      "Wybierz wariant raportu (np. „Podsumowanie łączne” dla księgowości lub „Szczegółowy rozkład na dni” dla kuchni).",
-      "Kliknij „Eksportuj do pliku Excel” i wskaż miejsce zapisu gotowego arkusza .xlsx."
+      "Otwórz wybranego ucznia (dla raportu indywidualnego) albo widok „Dane zbiorcze” (dla raportu całej szkoły lub jednej diety).",
+      "Kliknij przycisk „📊 Eksport danych” na górnym pasku.",
+      "Sprawdź liczby i kwoty na kartach podsumowania w oknie eksportu.",
+      "Wybierz wariant raportu (Podsumowanie łączne lub Szczegółowy rozkład na dni), kliknij „Eksportuj do pliku Excel” i wskaż miejsce zapisu."
     ],
     faq: [
       {
-        q: "Jak w wyeksportowanym pliku Excel odróżnię uczniów z MOPS i SFCH od pozostałych dzieci?",
-        a: "Komórki z nazwiskiem i imieniem w raportach zbiorczych są automatycznie pokolorowane: zielone tło oznacza SFCH, pomarańczowe MOPS, a błękitne Pracownika. Uczniowie bez statusu mają standardowe białe tło."
+        q: "Jak w wyeksportowanym pliku Excel rozpoznać uczniów z MOPS, SFCH oraz pracowników?",
+        a: "W raportach zbiorczych komórka z nazwiskiem jest pokolorowana automatycznie: zielony oznacza SFCH, pomarańczowy MOPS, a niebieski Pracownika."
       },
       {
-        q: "Czy wygenerowany plik otworzy się w programie Excel oraz darmowym LibreOffice Calc?",
-        a: "Tak, pliki zapisywane są w uniwersalnym standardzie .xlsx, w pełni zgodnym z Microsoft Excel, LibreOffice Calc oraz Arkuszami Google."
+        q: "Czy plik .xlsx otworzy się w darmowym LibreOffice Calc albo w Arkuszach Google?",
+        a: "Tak. Pliki zapisywane są w standardowym formacie .xlsx obsługiwanym przez Microsoft Excel, LibreOffice Calc i Arkusze Google."
       },
       {
-        q: "Jak wygenerować arkusz Excel tylko dla uczniów na diecie wegetariańskiej?",
-        a: "Przełącz widok w prawym górnym rogu na „Dieta: Wegetariańska”, a następnie kliknij „Eksport danych” – raport obejmie wyłącznie osoby na tej diecie."
+        q: "Dlaczego w raporcie zbiorczym brakuje kilku uczniów z mojej listy?",
+        a: "Aby nie zaśmiecać zestawień dla księgowości, osoby bez żadnego posiłku w wybranym miesiącu nie są dodawane do raportu zbiorczego."
       }
     ]
   },
   {
     id: "ustawienia-cennik-dni-wolne",
     number: "09",
-    title: "Panel ustawień, cennik i globalny kalendarz dni wolnych",
-    shortTitle: "Cennik i dni wolne",
-    category: "Konfiguracja",
+    title: "Ustawienia, cennik i dni wolne",
+    shortTitle: "Ustawienia i dni wolne",
+    category: "Ustawienia i dane",
     iconName: "Settings",
-    description: "Karty akordeonowe ustawień, stawki za posiłki, dane do przelewu oraz globalny kalendarz dni wolnych z blokadą weekendów i nieniszczącą Wirtualną Maską.",
-    content: `Wszystkie parametry finansowe i organizacyjne stołówki konfigurujesz w nowoczesnym panelu **Ustawienia**, podzielonym na czytelne, rozwijane karty akordeonowe (*Cennik obiadów*, *Płatności i konto bankowe*, *Poczta e-mail*, *Dni wolne od szkoły*, *Baza danych*, *Nowy rok szkolny*, *Resetowanie danych*):
+    description: "Konfiguracja stawek za posiłki, numeru konta bankowego, kalendarza dni wolnych od szkoły, resetu danych oraz sekcji „O aplikacji”.",
+    content: `### Układ panelu Ustawienia
+Panel **⚙️ Ustawienia** (otwierany z lewego panelu) zawiera **8 rozwijanych kart** – kliknij nagłówek wybranej sekcji, aby ją rozwinąć:
+1. **Cennik obiadów**,
+2. **Dane do przelewu i płatności**,
+3. **Ustawienia wiadomości e-mail** *(opisane w rozdziale 07)*,
+4. **Dni wolne od szkoły**,
+5. **Baza danych** *(opisana w rozdziale 11)*,
+6. **Przejście na nowy rok szkolny** *(opisane w rozdziale 10)*,
+7. **Resetowanie wszystkich danych**,
+8. **O aplikacji**.
 
-### 1. Cennik posiłków i dane do przelewu
-- **Ceny z dokładnością do grosza**: Definiowanie stawki za **zupę** oraz **drugie danie** (np. zupa 5,00 zł, drugie danie 15,00 zł). Zapisanie zmian powoduje natychmiastowe przeliczenie wszystkich sum w programie.
-- **Rachunek bankowy i termin wpłat**: Podanie numeru konta bankowego szkoły do wpłat, domyślnego dnia miesiąca na uregulowanie należności (np. do 10. dnia miesiąca) oraz oficjalnego podpisu nadawcy wiadomości e-mail.
+Na dole panelu znajdują się dwa przyciski: **Powrót** (zamyka Ustawienia bez zapisywania zmian) oraz **💾 Zamknij i zapisz** (zapisuje parametry i od razu przelicza dane w programie).
 
-### 2. Globalny kalendarz dni wolnych od szkoły
-- **Jedno kliknięcie dla całej placówki**: Wygodny kalendarz w ustawieniach programu pozwalający oznaczyć święta państwowe, ferie zimowe, przerwy świąteczne oraz dni dyrektorskie.
-- **Zabezpieczenie weekendów**: Soboty i niedziele są nieklikalne – aplikacja uniemożliwia przypadkowe oznaczenie weekendu jako dnia wolnego od szkoły.
-- **Lista dni wolnych w danym miesiącu i szybkie usuwanie**:
-  - Bezpośrednio pod kalendarzem wyświetlana jest czytelna lista wszystkich zdefiniowanych dni wolnych w przeglądanym miesiącu (data i nazwa dnia tygodnia) wraz z przyciskami szybkiego usuwania (\`✕\`) pojedynczych pozycji.
-  - Dedykowany przycisk **„Wyczyść dni wolne w tym miesiącu”** pozwala jednym kliknięciem usunąć wszystkie oznaczenia dni wolnych w wybranym miesiącu.
-- **Inteligentna i nieniszcząca „Wirtualna Maska”**:
-  - Oznaczenie dnia jako wolnego automatycznie blokuje możliwość spożywania posiłków w tym dniu, zeruje naliczanie opłat i oznacza kolumnę w tabeli na żółto.
-  - **Plany posiłków nie są kasowane**: Jeśli dzień wolny został oznaczony omyłkowo lub termin uległ zmianie, jego odznaczenie natychmiast przywraca oryginalne plany posiłków wszystkich uczniów bez konieczności ponownego wpisywania czegokolwiek!
+### Cennik obiadów i dane do przelewu
+- **Stawki za posiłki**: Osobna cena za **zupę** (domyślnie 5,00 zł) i **drugie danie** (domyślnie 15,00 zł). Można wpisywać kwoty z kropką lub przecinkiem. Po kliknięciu **Zamknij i zapisz** wszystkie sumy w programie przeliczają się od razu.
+- **Numer rachunku bankowego**: Konto szkoły automatycznie podstawiane do szablonów e-mail w miejscu znacznika \`[numer konta]\`.
+- **Domyślny dzień płatności**: Dzień miesiąca (np. \`10\`), na podstawie którego program podpowiada termin płatności w wiadomościach do rodziców.
 
-### 3. Ergonomiczna nawigacja i bezpieczeństwo
-- W stopce okna ustawień znajdują się wygodne przyciski: **„Powrót”** (zamknięcie okna bez zapisywania wprowadzonych zmian) oraz **„💾 Zamknij i zapisz”** (trwałe utrwalenie parametrów i natychmiastowe przeliczenie danych w aplikacji).
-- Funkcja przywracania ustawień fabrycznych jest zabezpieczona przed przypadkowym użyciem.`,
+### Kalendarz dni wolnych od szkoły
+Sekcja **Dni wolne od szkoły** służy do zaznaczania świąt, ferii, przerw świątecznych i dni dyrektorskich dla całej placówki jednocześnie.
+
+#### Oznaczanie i usuwanie dni wolnych
+- Kliknij wybrany dzień w kalendarzu, aby oznaczyć go jako wolny (pojawi się żółte tło i napis **„Wolne”**). Ponowne kliknięcie cofa oznaczenie.
+- **Blokada weekendów**: Soboty i niedziele są nieklikalne – nie można ich przypadkiem dodać jako dni wolne od szkoły.
+- **Lista pod kalendarzem**: Pod kalendarzem widać wykaz wszystkich dni wolnych w przeglądanym miesiącu z przyciskiem \`✕\` przy każdej dacie oraz przycisk **Wyczyść dni wolne w tym miesiącu** usuwający wszystkie oznaczenia z danego miesiąca.
+
+#### Bezpieczne ukrywanie posiłków (plany nie znikają)
+- Oznaczenie dnia jako wolnego natychmiast podświetla ten dzień na żółto we wszystkich tabelach, blokuje jego edycję i zeruje opłaty za ten dzień (również w danych zbiorczych, eksporcie i wyliczeniach e-mail).
+- **Plany obiadów nie są kasowane**: Jeśli dzień wolny zaznaczysz przez pomyłkę albo jego termin się zmieni, wystarczy go odznaczyć – zapisane wcześniej obiady wszystkich dzieci **natychmiast wrócą na swoje miejsce**.
+
+### Resetowanie danych i sekcja „O aplikacji”
+- **Resetowanie wszystkich danych (czerwona karta)**: Pozwala całkowicie wyczyścić bazę operacyjną (kartotekę osób, całą ewidencję obiadów, dni wolne oraz przywrócić domyślne ceny). Operacja wymaga potwierdzenia.
+  - **Czego reset nie usuwa**: Konfiguracja poczty e-mail oraz ustawienia połączenia z bazą danych pozostają nienaruszone na komputerze.
+- **O aplikacji**: Ostatnia karta w Ustawieniach pokazuje aktualny numer wersji programu, klikalny link do strony **ewidencja-obiadow.pl**, adres e-mail do pomocy technicznej (**ewidencja.obiadow@gmail.com** wraz z przyciskiem **📋 Kopiuj**) oraz zwięzłą informację o bezpieczeństwie danych i lokalnym szyfrowaniu haseł.`,
     screenshots: [
       {
         src: "/screenshots/Zrzut ekranu 2026-09-21 113627.png",
-        caption: "Główny panel ustawień programu Dinner App z rozwijanymi kartami akordeonowymi"
+        caption: "Główny panel ustawień programu Dinner App z rozwijanymi kartami"
       },
       {
         src: "/screenshots/Zrzut ekranu 2026-09-21 113716.png",
@@ -556,59 +717,61 @@ Jeżeli w głównym oknie programu w widoku *„Dane zbiorcze”* wybrano konkre
       }
     ],
     steps: [
-      "Kliknij przycisk Ustawienia (ikona koła zębatego) w lewym panelu nad listą uczniów.",
-      "W sekcji „Cennik obiadów” oraz „Płatności i konto bankowe” uzupełnij stawki posiłków, numer rachunku szkoły i dzień płatności.",
-      "Rozwiń sekcję „Dni wolne od szkoły”, kliknij w kalendarzu dni świąteczne lub ferie (pod kalendarzem zobaczysz ich pełną listę z możliwością szybkiego usunięcia przyciskiem „✕”).",
-      "Kliknij przycisk „💾 Zamknij i zapisz” w stopce okna, aby trwale zapisać konfigurację i przeliczyć dane."
+      "Kliknij ikonę Ustawień (koło zębate) w lewym panelu nad listą osób.",
+      "Rozwiń „Cennik obiadów” oraz „Dane do przelewu i płatności” i uzupełnij ceny posiłków, numer konta szkoły oraz dzień płatności.",
+      "Rozwiń „Dni wolne od szkoły” i jednym kliknięciem zaznacz na kalendarzu święta, ferie lub dni dyrektorskie.",
+      "Na końcu kliknij „💾 Zamknij i zapisz” na dole okna, aby utrwalić zmiany."
     ],
     faq: [
       {
-        q: "Co jeśli przez pomyłkę zaznaczę dzień wolny w normalny dzień nauki?",
-        a: "Dzięki mechanizmowi „Wirtualnej Maski” plany uczniów nie są kasowane. Wystarczy odznaczyć ten dzień w kalendarzu lub kliknąć „✕” przy tej dacie na liście pod kalendarzem, a oryginalne obiady wszystkich dzieci natychmiast wrócą na swoje miejsce."
+        q: "Co się stanie, jeśli omyłkowo zaznaczę dzień wolny w normalny dzień nauki?",
+        a: "Plany uczniów nie zostaną skasowane. Wystarczy ponownie kliknąć ten dzień na kalendarzu (lub nacisnąć „✕” na liście pod kalendarzem), a wszystkie obiady od razu wrócą."
       },
       {
-        q: "Czy mogę przypadkowo zaznaczyć sobotę lub niedzielę jako dzień wolny od szkoły?",
-        a: "Nie – soboty i niedziele są w kalendarzu trwale zablokowane przed kliknięciem, aby lista dni wolnych obejmowała wyłącznie rzeczywiste dni nauki szkolnej."
+        q: "Czy resetowanie danych w czerwonej karcie skasuje ustawienia mojej poczty e-mail?",
+        a: "Nie. Reset czyści wyłącznie kartotekę osób, ewidencję obiadów, dni wolne i stawki. Ustawienia poczty i połączenia z bazą zostają na komputerze."
       },
       {
-        q: "Jak usunąć wszystkie dni wolne z danego miesiąca za jednym razem?",
-        a: "Pod kalendarzem dni wolnych kliknij przycisk „Wyczyść dni wolne w tym miesiącu”."
+        q: "Gdzie mogę sprawdzić, jaką wersję programu mam obecnie zainstalowaną?",
+        a: "Otwórz Ustawienia i rozwiń ostatnią kartę „O aplikacji” – znajduje się tam aktualny numer wersji oraz szybki kontakt do wsparcia."
       }
     ]
   },
   {
     id: "nowy-rok-szkolny",
     number: "10",
-    title: "Przejście na nowy rok szkolny (Automatyczny awans klas)",
+    title: "Przejście na nowy rok szkolny",
     shortTitle: "Nowy rok szkolny",
-    category: "Administracja",
+    category: "Ustawienia i dane",
     iconName: "GraduationCap",
-    description: "Automatyczne promowanie uczniów do kolejnych klas, konfigurowalne usuwanie absolwentów, opcjonalny reset ewidencji posiłków i podgląd statystyk na żywo.",
-    content: `Zamknięcie starego roku szkolnego i przygotowanie bazy na wrzesień nie wymaga ręcznego przepisywania klas u setek dzieci. Dedykowany moduł administracyjny w Ustawieniach wykonuje całą procedurę automatycznie i bezbłędnie:
+    description: "Automatyczne podnoszenie numerów klas o 1, usuwanie absolwentów i opcjonalne czyszczenie zeszłorocznej ewidencji obiadów.",
+    content: `### Automatyczne podnoszenie klas
+Karta **Przejście na nowy rok szkolny** w Ustawieniach przygotowuje bazę szkoły do września jednym kliknięciem. Program rozpoznaje różne sposoby zapisu klas i podnosi numer o 1, zachowując wielkość liter oraz przedrostki:
 
-### 1. Automatyczne promowanie uczniów do kolejnych klas
-Program inteligentnie rozpoznaje format zapisu i podnosi poziom klasy o 1 dla wszystkich roczników:
-- **Cyfry arabskie**: klasa \`1A\` staje się \`2A\`, \`2b\` staje się \`3b\`, \`7c\` staje się \`8c\`.
-- **Klasy zerowe / przedszkolne**: \`0\` przechodzi do klasy \`1\`, a \`0A\` do \`1A\`.
-- **Cyfry rzymskie**: klasa \`I A\` przechodzi do \`II A\`, \`VII B\` do \`VIII B\`.
-- **Pełne nazwy i prefiksy**: np. \`klasa 3B\` ➔ \`klasa 4B\`, \`kl. 7A\` ➔ \`kl. 8A\`.
-- **Ochrona personelu**: Osoby bez przypisanej klasy lub o oznaczeniach nieliczbowych (np. \`Nauczyciele\`, \`Personel\`, \`Sekretariat\`) pozostają w 100% nienaruszone.
+| Zapis klasy w bazie | Po przejściu na nowy rok |
+|---|---|
+| \`1A\`, \`2b\`, \`7C\` | \`2A\`, \`3b\`, \`8C\` |
+| \`0\`, \`0A\` *(zerówki)* | \`1\`, \`1A\` |
+| \`I A\`, \`VII B\` *(cyfry rzymskie)* | \`II A\`, \`VIII B\` |
+| \`klasa 3B\`, \`kl. 7A\`, \`oddział 2C\` | \`klasa 4B\`, \`kl. 8A\`, \`oddział 3C\` |
+| *brak klasy* lub \`Nauczyciele\`, \`Personel\`, \`Sekretariat\` | **Bez zmian** *(personel jest automatycznie chroniony)* |
 
-### 2. Konfigurowalne usuwanie uczniów kończących szkołę (absolwentów)
-- Opcja trwałego usunięcia z kartoteki uczniów opuszczających placówkę wraz z ich ewidencją obiadów.
-- **Domyślnie klasa 8** (szkoła podstawowa) z możliwością łatwej zmiany na dowolny inny poziom (np. klasa \`4\` dla liceum czy klasa \`5\` dla technikum).
-- Możliwość wyłączenia usuwania – wówczas rocznik kończący szkołę pozostaje w bazie danych.
+### Usuwanie absolwentów i reset posiłków
+W karcie można skonfigurować dwie niezależne opcje:
+1. **Usunięcie absolwentów** *(domyślnie włączone)*:
+   - Usuwa z kartoteki (wraz z ewidencją obiadów) uczniów kończących szkołę.
+   - Domyślny poziom klasy kończącej to **\`8\`** (szkoła podstawowa), ale możesz wpisać dowolną inną liczbę (np. \`4\` dla liceum lub \`5\` dla technikum). Rozpoznawane są różne zapisy tego poziomu (np. \`8\`, \`8A\`, \`kl. 8B\`).
+   - Po odznaczeniu tej opcji rocznik kończący zostaje w bazie.
+2. **Reset ewidencji posiłków** *(domyślnie włączony)*:
+   - Czyści całą dotychczasową ewidencję obiadów ze wszystkich miesięcy, przygotowując pusty grafik na nowy rok szkolny.
+   - Jeśli chcesz zachować zeszłoroczne rozliczenia do wglądu, po prostu odznacz tę opcję.
 
-### 3. Opcjonalny reset ewidencji posiłków
-- Możliwość zresetowania całej dotychczasowej ewidencji obiadów (plany, odwołania, wykonania) za jednym kliknięciem, co daje intendentowi czysty grafik gotowy na wrzesień.
-- Możliwość zachowania historii posiłków, jeśli intendent potrzebuje wglądu w archiwalne rozliczenia.
+### Podgląd na żywo i bezpieczne zatwierdzenie
+- Jeszcze przed uruchomieniem operacji karta wyświetla na bieżąco trzy liczniki: **Awans do wyższej klasy**, **Absolwenci (do usunięcia)** oraz **Bez zmian (personel / brak klasy)**.
+- Po kliknięciu przycisku uruchomienia pojawia się okno potwierdzenia z dokładnymi liczbami oraz **przykładami zmian klas** (np. \`1A → 2A, 2B → 3B\`).
+- Operacja wykonuje się w całości w jednym kroku – w razie jakiegokolwiek błędu nic nie zostanie zmienione.
 
-### 4. Podgląd na żywo przed wykonaniem operacji i pełne bezpieczeństwo
-- Karta w Ustawieniach na bieżąco kalkuluje i wyświetla dokładne statystyki:
-  - 🟢 **Liczbę uczniów zakwalifikowanych do awansu**,
-  - 🔴 **Liczbę absolwentów do usunięcia**,
-  - 👥 **Liczbę osób bez zmian (personel / brak klasy)**.
-- Przed modyfikacją danych program wyświetla czytelne okno potwierdzenia z dokładnym podsumowaniem wszystkich wybranych operacji.`,
+> ⚠️ **Uwaga**: Przejścia na nowy rok szkolny nie można cofnąć. Przed wykonaniem tej operacji warto zrobić szybką kopię zapasową bazy danych (patrz rozdział 11).`,
     screenshots: [
       {
         src: "/screenshots/przejscie_na_nowy_rok_szkolny.png",
@@ -616,59 +779,80 @@ Program inteligentnie rozpoznaje format zapisu i podnosi poziom klasy o 1 dla ws
       }
     ],
     steps: [
-      "Otwórz Ustawienia i rozwiń kartę „Nowy rok szkolny”.",
-      "Sprawdź podgląd statystyk na żywo: liczbę uczniów do awansu, liczbę absolwentów do usunięcia oraz liczbę osób bez zmian.",
-      "Dostosuj poziom klasy kończącej szkołę (domyślnie 8) lub odznacz usuwanie absolwentów, jeśli chcesz ich zachować.",
-      "Zdecyduj, czy chcesz zresetować dotychczasową ewidencję posiłków na nowy rok szkolny.",
-      "Kliknij przycisk „Przejdź na nowy rok szkolny” i zatwierdź operację w oknie potwierdzenia."
+      "Dla bezpieczeństwa utwórz najpierw kopię zapasową bazy w Ustawieniach → Baza danych.",
+      "Rozwiń kartę „Przejście na nowy rok szkolny” w Ustawieniach.",
+      "Sprawdź liczniki na żywo: liczbę osób do awansu, absolwentów do usunięcia i osób bez zmian.",
+      "Ustaw klasę kończącą (domyślnie 8) oraz zdecyduj, czy wyczyścić zeszłoroczną ewidencję obiadów.",
+      "Kliknij przycisk uruchomienia, przejrzyj podsumowanie w oknie potwierdzenia i zatwierdź operację."
     ],
     faq: [
       {
-        q: "Co się stanie z kontami nauczycieli i pracowników stołówki podczas przejścia na nowy rok?",
-        a: "Osoby bez przypisanej klasy lub posiadające oznaczenia nieliczbowe (np. Nauczyciele, Personel, Sekretariat) są automatycznie chronione i pozostają bez zmian."
+        q: "Co się stanie z nauczycielami i pracownikami podczas przejścia na nowy rok?",
+        a: "Osoby bez wpisanej klasy lub z nazwą bez numeru (np. Nauczyciele, Personel, Sekretariat) są automatycznie pomijane i pozostają bez zmian."
       },
       {
-        q: "Czy program poradzi sobie z zerówkami (0A) lub klasami zapisanymi cyframi rzymskimi (III B)?",
-        a: "Tak! Moduł rozpoznaje cyfry arabskie, zerówki (0 -> 1, 0A -> 1A), cyfry rzymskie (I A -> II A) oraz zapisy z prefiksami (klasa 3B -> klasa 4B)."
+        q: "Czy można podnieść klasy bez kasowania obiadów z poprzedniego roku?",
+        a: "Tak – wystarczy odznaczyć opcję resetowania ewidencji posiłków przed uruchomieniem operacji."
       },
       {
-        q: "Czy mogę wykonać awans klas, ale zachować historię posiłków z poprzedniego roku?",
-        a: "Tak, wystarczy odznaczyć opcję resetowania ewidencji posiłków przed uruchomieniem procedury."
+        q: "Czy program obsłuży klasy zerowe (0A) oraz klasy zapisane cyframi rzymskimi (III B)?",
+        a: "Tak. Zerówki przechodzą do klasy 1 (0A → 1A), a cyfry rzymskie również są podnoszone o jeden poziom (III B → IV B)."
       }
     ]
   },
   {
     id: "baza-danych-sqlite-postgres",
     number: "11",
-    title: "Baza danych: Lokalna (SQLite) vs Sieciowa (PostgreSQL)",
-    shortTitle: "Baza lokalna i sieciowa",
-    category: "Architektura i IT",
+    title: "Baza danych, kopia zapasowa i praca w sieci",
+    shortTitle: "Baza i kopia zapasowa",
+    category: "Ustawienia i dane",
     iconName: "Database",
     screenshotSize: "medium",
-    description: "Praca na jednym komputerze lub w sieci szkolnej, kopiowanie ścieżki bazy, awaryjne przełączanie przy awarii sieci oraz dwukierunkowe przenoszenie danych.",
-    content: `Program **Dinner App** sprawdza się zarówno na pojedynczym stanowisku intendenta, jak i w pracy wielostanowiskowej w sieci szkolnej:
+    description: "Praca na jednym komputerze lub w sieci szkolnej, tworzenie i przywracanie kopii zapasowych oraz przenoszenie danych między bazami.",
+    content: `### Praca na jednym komputerze (baza lokalna SQLite)
+Domyślnie **Dinner App** działa całkowicie lokalnie na Twoim komputerze – bez internetu i bez instalowania dodatkowych serwerów.
 
-### 1. Praca lokalna (SQLite) i szybka kopia zapasowa
-- Domyślnie program działa całkowicie lokalnie na komputerze intendenta (baza SQLite w pliku \`dinner_app.db\`) i nie wymaga żadnych dodatkowych instalacji ani dostępu do internetu.
-- **Kopiowanie ścieżki folderu z bazą**: Bezpośrednio obok ścieżki pliku bazy danych na dysku znajduje się poręczny przycisk kopiujący do schowka systemu Windows lokalizację folderu z bazą danych, co znacznie ułatwia tworzenie kopii zapasowych lub archiwizację.
+#### Gdzie zapisywane są pliki programu
+Wszystkie lokalne pliki programu przechowywane są w folderze Twojego profilu Windows: \`%USERPROFILE%\\Dinner_App\\\` (plik bazy: \`dinner_app.db\`).
+- Zapis w tym folderze gwarantuje, że **dane nie zginą** podczas aktualizacji ani ponownej instalacji programu (w tym ze sklepu Microsoft Store). Przy aktualizacji ze starszych wersji pliki ze starej lokalizacji są kopiowane automatycznie.
+- W **Ustawieniach → Baza danych** przycisk **📂 Otwórz folder** (lub kliknięcie samej ścieżki pliku) od razu otwiera ten folder w Eksploratorze Windows.
 
-### 2. Praca w sieci szkolnej (PostgreSQL) i ciągłość pracy
-- Możliwość podłączenia programu do wspólnej szkolnej bazy danych (**PostgreSQL**), dzięki czemu kilku pracowników (np. intendent i księgowość) może pracować na tych samych danych jednocześnie.
-- **Wbudowany test połączenia**: Dedykowany przycisk **„Testuj połączenie”** pozwala błyskawicznie sprawdzić poprawność konfiguracji serwera PostgreSQL przed rozpoczęciem pracy.
-- **Awaryjne przełączanie na bazę lokalną (SQLite)**: W sytuacji, gdy przy uruchamianiu programu połączenie z serwerem PostgreSQL jest niedostępne (np. awaria sieci szkolnej), aplikacja wyświetla zapytanie o awaryjne przełączenie na lokalną bazę SQLite, gwarantując pełną ciągłość pracy intendenta.
+#### Kopia zapasowa i przywracanie danych
+W trybie bazy lokalnej (SQLite) masz do dyspozycji dwa wbudowane narzędzia chroniące dane stołówki:
+- **💾 Utwórz kopię zapasową**: Jednym kliknięciem zapisuje pełną, bezpieczną kopię bazy \`.db\` we wskazanym miejscu (np. na pendrive lub dysku sieciowym) z automatyczną datą i godziną w nazwie (\`dinner_app_kopia_RRRR-MM-DD_GG-MM.db\`).
+- **📥 Przywróć z kopii zapasowej**: Pozwala wgrać wcześniej zapisaną kopię bazy. Przed podmianą program:
+  1. Sprawdza, czy wskazany plik jest poprawną bazą Dinner App,
+  2. Prosi o potwierdzenie,
+  3. **Automatycznie tworzy kopię bezpieczeństwa Twojej obecnej bazy** (\`dinner_app_przed_przywroceniem_...db\`),
+  4. Bezpiecznie wczytuje dane i natychmiast odświeża wszystkie tabele.
 
-### 3. Czysty podział danych (Baza współdzielona vs dane stacji roboczej)
-- **Wspólna baza danych**: Przechowuje wyłącznie dane operacyjne stołówki (kartoteka uczniów, ewidencja obiadów, zdefiniowane diety, kalendarz dni wolnych, stawki za posiłki oraz numer konta szkoły).
-- **Pamięć lokalna komputera**: Parametry sieciowe bazy (\`database_config.json\`) oraz konfiguracja poczty e-mail wraz z hasłami (\`email_config.json\`) pozostają wyłącznie na danym stanowisku roboczym.
+### Praca na kilku komputerach (baza sieciowa PostgreSQL)
+Jeśli na tych samych danych ma pracować jednocześnie kilka osób (np. intendent i księgowość), w karcie **Baza danych** można przełączyć program na wspólny szkolny serwer **PostgreSQL**.
+- W oknie połączenia podaje się adres serwera (Host/IP), port (domyślnie \`5432\`), nazwę bazy, użytkownika oraz hasło (z ikoną podglądu 👁).
+- Przycisk **🧪 Testuj połączenie** pozwala od razu sprawdzić, czy serwer odpowiada.
+- **Awaryjne przełączenie przy braku sieci**: Jeśli przy uruchamianiu programu serwer szkolny będzie niedostępny, program zapyta, czy tymczasowo przełączyć się na lokalną bazę na komputerze, dzięki czemu możesz dalej pracować.
 
-### 4. Nowoczesne okno „Przenieś dane” (Dwukierunkowa migracja i synchronizacja)
-Dedykowane okno dialogowe wywoływane przyciskiem **„Przenieś dane”** w karcie bazy danych umożliwia transfer w obu kierunkach (**SQLite ➔ PostgreSQL** oraz **PostgreSQL ➔ SQLite**) w dwóch trybach:
-1. 🛡️ **Miękkie przeniesienie (Bezkonfliktowa synchronizacja – zalecane)**:
-   - Inteligentne scalanie danych bez ryzyka utraty czegokolwiek. Jeśli w bazie docelowej uczeń posiada już zapisany adres e-mail, zarejestrowane posiłki czy ustawiony numer konta do wpłat, dane te bezwzględnie **nie są nadpisywane**.
-   - Program wprowadza zmiany wyłącznie tam, gdzie nie ma konfliktu (dopisuje brakujących uczniów, uzupełnia puste pola, synchronizuje diety i dodaje nowe dni obiadów).
-2. ⚠️ **Twarde przeniesienie (Pełne nadpisanie)**:
-   - Całkowite wyczyszczenie bazy docelowej i wstawienie dokładnej kopii ze źródła (zabezpieczone oknem ostrzegawczym przed przypadkowym wykonaniem).
-- **Pasek postępu i szczegółowy raport**: Wizualny wskaźnik postępu (\`0–100%\`) na żywo oraz pełne podsumowanie po zakończeniu (liczba dodanych uczniów, uzupełnionych pól, zachowanych bez zmian konfliktów, dodanych posiłków i dni wolnych). Lokalna konfiguracja poczty użytkownika pozostaje nienaruszona.`,
+> 💡 Samo przełączenie trybu bazy (SQLite ↔ PostgreSQL) **nie kopiuje danych** – każda baza ma własny zestaw danych. Do skopiowania danych między nimi służy przycisk **🔀 Przenieś dane**.
+
+### Podział danych i szyfrowanie haseł
+| Rodzaj danych | Gdzie są zapisane | Czy są współdzielone w sieci? |
+|---|---|---|
+| Uczniowie, ewidencja obiadów, historia zmian, dni wolne | Baza danych (SQLite lub PostgreSQL) | Tak (w trybie sieciowym) |
+| Cennik, numer konta, dzień płatności, lista diet, **szablony e-mail** | Baza danych (SQLite lub PostgreSQL) | Tak (w trybie sieciowym) |
+| Konfiguracja poczty e-mail i hasła (\`email_config.json\`) | Tylko na tym komputerze (**szyfrowane przez Windows**) | **Nie** |
+| Parametry połączenia z bazą (\`database_config.json\`) | Tylko na tym komputerze (**szyfrowane przez Windows**) | **Nie** |
+
+### Przenoszenie danych między bazami
+Przycisk **🔀 Przenieś dane** w karcie **Baza danych** pozwala przenosić dane w obu kierunkach: z komputera na serwer (**SQLite → PostgreSQL**) oraz z serwera na komputer (**PostgreSQL → SQLite**).
+
+Dostępne są dwa tryby przenoszenia:
+1. **🛡️ Miękkie przeniesienie (zalecane – bezpieczne łączenie)**:
+   - Dopisuje brakujących uczniów, uzupełnia puste pola w profilach oraz dodaje brakujące dni obiadów i dni wolne.
+   - **Nigdy nie nadpisuje** danych już istniejących w bazie docelowej (np. wpisanych e-maili, telefonów, obiadów czy numeru konta).
+2. **⚠️ Twarde przeniesienie (pełne nadpisanie)**:
+   - Całkowicie czyści bazę docelową i wstawia dokładną kopię danych z bazy źródłowej (wraz z ustawieniami, dietami i szablonami e-mail). Wymaga wyraźnego potwierdzenia w oknie ostrzegawczym.
+
+Podczas przenoszenia widoczny jest pasek postępu (\`0–100%\`), a na koniec wyświetla się szczegółowe podsumowanie. Lokalna konfiguracja poczty e-mail nigdy nie jest ruszana.`,
     screenshots: [
       {
         src: "/screenshots/Zrzut ekranu 2026-09-21 113955.png",
@@ -677,22 +861,26 @@ Dedykowane okno dialogowe wywoływane przyciskiem **„Przenieś dane”** w kar
     ],
     steps: [
       "Otwórz Ustawienia i rozwiń sekcję „Baza danych”.",
-      "W trybie lokalnym (SQLite) możesz jednym kliknięciem skopiować ścieżkę folderu z bazą do schowka Windows, aby łatwo wykonać kopię zapasową.",
-      "Aby pracować w sieci, wybierz „Sieciowa baza (PostgreSQL)”, wpisz parametry serwera i kliknij „Testuj połączenie”.",
-      "Aby przenieść lub zsynchronizować dane między komputerem a serwerem (w dowolną stronę), kliknij „Przenieś dane” i wybierz zalecane „Miękkie przeniesienie”."
+      "Aby zabezpieczyć dane w trybie lokalnym, kliknij „💾 Utwórz kopię zapasową” i zapisz plik np. na pendrive (folder z bazą otworzysz przyciskiem „📂 Otwórz folder”).",
+      "Aby pracować w sieci, wybierz „Sieciowa baza (PostgreSQL)”, wpisz dane serwera i kliknij „🧪 Testuj połączenie”.",
+      "Aby skopiować lub połączyć dane między bazą lokalną a sieciową, kliknij „🔀 Przenieś dane” i wybierz zalecane „Miękkie przeniesienie”."
     ],
     faq: [
       {
-        q: "Co się stanie, jeśli rano w szkole nastąpi awaria sieci i serwer PostgreSQL będzie niedostępny?",
-        a: "Przy uruchamianiu programu aplikacja wykryje brak połączenia z serwerem i zaproponuje awaryjne przełączenie na lokalną bazę SQLite, dzięki czemu możesz normalnie kontynuować pracę."
+        q: "Jak najprościej zrobić kopię zapasową danych na pendrive?",
+        a: "Wejdź w Ustawienia → Baza danych i kliknij „💾 Utwórz kopię zapasową”. Wybierz pendrive jako miejsce zapisu – program sam utworzy plik z dzisiejszą datą i godziną."
       },
       {
-        q: "Jak szybko znaleźć plik lokalnej bazy danych, aby skopiować go na pendrive?",
-        a: "W Ustawieniach w sekcji „Baza danych” kliknij przycisk kopiowania ścieżki obok lokalizacji pliku dinner_app.db – ścieżka folderu trafi od razu do schowka Windows."
+        q: "Czy przy przywracaniu starej kopii zapasowej mogę bezpowrotnie stracić obecne dane?",
+        a: "Nie. Zanim program wczyta plik z kopii, automatycznie zapisuje w folderze bazy zapasową kopię Twoich dotychczasowych danych."
+      },
+      {
+        q: "Co się stanie, jeśli rano w szkole nie będzie działać sieć i serwer PostgreSQL?",
+        a: "Przy uruchamianiu program wykryje brak połączenia i zaproponuje tymczasowe przełączenie na lokalną bazę SQLite, żeby można było dalej pracować."
       },
       {
         q: "Czym różni się Miękkie przeniesienie od Twardego przeniesienia danych?",
-        a: "Miękkie przeniesienie bezpiecznie scala obie bazy (uzupełnia tylko braki i nie nadpisuje żadnych istniejących danych), natomiast Twarde przeniesienie całkowicie czyści bazę docelową i zastępuje ją dokładną kopią bazy źródłowej."
+        a: "Miękkie przeniesienie bezpiecznie łączy dane (dopisuje tylko braki i nie nadpisuje istniejących wpisów). Twarde przeniesienie całkowicie kasuje bazę docelową i zastępuje ją kopią z bazy źródłowej."
       }
     ]
   }

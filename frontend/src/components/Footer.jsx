@@ -1,7 +1,7 @@
 import React from 'react';
 import { ShieldCheck, Heart, Mail } from 'lucide-react';
 
-export default function Footer({ onOpenManual, onOpenFeedback, onDownloadClick }) {
+export default function Footer({ onOpenManual, onOpenFeedback, onOpenPrivacy, onDownloadClick }) {
   return (
     <footer className="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 text-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -62,6 +62,20 @@ export default function Footer({ onOpenManual, onOpenFeedback, onDownloadClick }
                   Pobierz program na Windows
                 </button>
               </li>
+              <li>
+                <a
+                  href="/polityka-prywatnosci"
+                  onClick={(e) => {
+                    if (onOpenPrivacy) {
+                      e.preventDefault();
+                      onOpenPrivacy();
+                    }
+                  }}
+                  className="hover:text-white transition-colors text-left"
+                >
+                  Polityka prywatności
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -87,9 +101,24 @@ export default function Footer({ onOpenManual, onOpenFeedback, onDownloadClick }
         {/* Dolna linia praw autorskich */}
         <div className="pt-8 border-t border-slate-800 text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-3">
           <p>© {new Date().getFullYear()} Ewidencja Obiadów Szkolnych. Wszelkie prawa zastrzeżone.</p>
-          <p className="flex items-center gap-1">
-            Program stworzony z myślą o spokojnej pracy w szkołach
-          </p>
+          <div className="flex items-center gap-4">
+            <a
+              href="/polityka-prywatnosci"
+              onClick={(e) => {
+                if (onOpenPrivacy) {
+                  e.preventDefault();
+                  onOpenPrivacy();
+                }
+              }}
+              className="hover:text-slate-300 transition-colors underline underline-offset-2"
+            >
+              Polityka prywatności
+            </a>
+            <span>•</span>
+            <p className="flex items-center gap-1">
+              Program stworzony z myślą o spokojnej pracy w szkołach
+            </p>
+          </div>
         </div>
       </div>
     </footer>

@@ -199,42 +199,42 @@ export default function FeedbackPage({ onDownloadClick }) {
         </div>
 
         {/* Dodatkowy boks: Bezpośredni kontakt z nami */}
-        <div className="bg-slate-900 text-white rounded-3xl p-8 sm:p-10 border border-slate-800 shadow-2xl relative overflow-hidden">
+        <div className="bg-white text-slate-900 rounded-3xl p-8 sm:p-10 border border-slate-200/90 shadow-soft relative overflow-hidden">
           <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="max-w-xl">
-              <div className="flex items-center gap-2 text-school-300 text-xs sm:text-sm font-bold uppercase tracking-wider mb-2">
+              <div className="flex items-center gap-2 text-school-600 text-xs sm:text-sm font-bold uppercase tracking-wider mb-2">
                 <Mail className="w-4 h-4" />
                 Bezpośredni kontakt
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
+              <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-2">
                 Wolisz porozmawiać lub napisać maila?
               </h3>
-              <p className="text-slate-300 text-sm leading-relaxed">
+              <p className="text-slate-600 text-sm leading-relaxed">
                 Jeśli Twoja placówka potrzebuje pomocy przy wdrożeniu, wsparcia technicznego lub chcesz zadać pytanie – skontaktuj się bezpośrednio z nami.
               </p>
             </div>
             <div className="shrink-0 flex flex-col items-center gap-2 w-full sm:w-auto">
               <button
                 onClick={handleCopyEmail}
-                className={`w-full sm:w-auto font-bold px-6 py-3.5 rounded-xl transition-all shadow-md flex items-center justify-center gap-2.5 text-sm sm:text-base cursor-pointer active:scale-[0.97] ${
+                className={`w-full sm:w-[275px] font-bold px-6 py-3.5 rounded-xl border transition-all shadow-sm flex items-center justify-center gap-2.5 text-sm sm:text-base cursor-pointer active:scale-[0.97] whitespace-nowrap ${
                   emailCopied
-                    ? 'bg-emerald-500 text-white'
-                    : 'bg-white hover:bg-slate-100 text-slate-900'
+                    ? 'bg-emerald-100 border-emerald-400 text-emerald-900'
+                    : 'bg-school-50 hover:bg-school-100 border-school-200 text-slate-900'
                 }`}
               >
                 {emailCopied ? (
                   <>
-                    <Check className="w-5 h-5" />
-                    <span>Skopiowano!</span>
+                    <Check className="w-5 h-5 text-emerald-600 shrink-0" />
+                    <span>Skopiowano</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="w-4 h-4 text-school-600" />
+                    <Copy className="w-4 h-4 text-school-600 shrink-0" />
                     <span>ewidencja.obiadow@gmail.com</span>
                   </>
                 )}
               </button>
-              <span className="text-xs text-slate-400">
+              <span className={`text-xs ${emailCopied ? 'text-emerald-700 font-medium' : 'text-slate-500'}`}>
                 {emailCopied ? 'Adres skopiowany do schowka ✓' : 'Kliknij, aby skopiować adres'}
               </span>
             </div>
