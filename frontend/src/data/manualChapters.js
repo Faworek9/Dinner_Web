@@ -378,10 +378,12 @@ Moduł **🏫 Zmień dane po klasach** (dostępny na górnym pasku w widoku **Da
 ### Jak działają zapisane odwołania
 Zmiany widać na żywo przed zapisaniem, a wprowadza się je jednym kliknięciem przycisku **Zapisz odwołania**:
 - **Wierność planu każdego dziecka**: Program odwołuje dokładnie to, co dane dziecko miało zaplanowane (jeśli miało tylko zupę – odwoła tylko zupę; jeśli pełny obiad – odwoła oba dania). Plan posiłków pozostaje nietknięty, zmieniają się tylko odwołania i kwota do zapłaty.
+- **Bezpieczne przywracanie dnia**: Odznaczenie dnia przywraca posiłki **wyłącznie wtedy, gdy wcześniej cała klasa miała odwołane obiady w tym dniu** (pole było zaznaczone przy otwarciu okna).
+- **Ochrona indywidualnych odwołań**: Niezaznaczone dni, w których tylko pojedynczy uczniowie mieli zgłoszoną nieobecność (np. chorobę), **nigdy nie są nadpisywane ani czyszczone** przy zapisie odwołań dla klasy.
 - **Brak podwójnych odwołań**: Nie da się odwołać tego samego posiłku dwa razy – ponowne odznaczenie dnia po prostu przywraca posiłek.
 - **Wyjątki w klasie**: Jeśli 1–2 dzieci z klasy nie jedzie na wycieczkę i zostaje na obiedzie, po odwołaniu całej klasy wejdź w tabelę tego ucznia i skasuj mu odwołanie z danego dnia.
 
-> ⚠️ **Ważne przy przywracaniu dnia**: Odznaczenie dnia (lub użycie przycisku **Przywróć wszystkie dni**) cofa w tym dniu odwołania u wszystkich uczniów wybranej klasy – również te, które mogły zostać wpisane wcześniej ręcznie z powodu choroby. Używaj tej opcji świadomie.`,
+> 💡 **Ochrona indywidualnych nieobecności**: Zapisując odwołania dla wybranej klasy (lub używając przycisku **Przywróć wszystkie dni**), nie musisz się obawiać o wcześniejsze pojedyncze odwołania z powodu choroby – program nigdy nie czyści dni, w których odwołanie dotyczyło tylko części uczniów.`,
     screenshots: [
       {
         src: "/screenshots/Zrzut ekranu 2026-09-21 114037.png",

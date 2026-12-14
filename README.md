@@ -1,33 +1,36 @@
-# Ewidencja Obiadów Szkolnych – Serwis Internetowy & Podręcznik
+# Ewidencja Obiadów Szkolnych (Dinner App) – Serwis Internetowy & Dokumentacja
 
-Nowoczesna, przejrzysta i intuicyjna strona internetowa promująca aplikację desktopową **Ewidencja Obiadów** przeznaczoną dla polskich szkół, przedszkoli, intendentów, kierowników stołówek oraz księgowości placówek oświatowych.
+Nowoczesna, przejrzysta strona internetowa i pełna dokumentacja aplikacji desktopowej **Dinner App (Ewidencja Obiadów Szkolnych)** przeznaczonej dla polskich szkół, przedszkoli, intendentów, kierowników stołówek oraz księgowości placówek oświatowych.
+
+- **Oficjalna strona projektu:** [https://ewidencja-obiadow.pl](https://ewidencja-obiadow.pl)
+- **Aktualna wersja aplikacji do pobrania:** `8.7` (Windows 10 / 11)
 
 ---
 
 ## 🌟 Główne Funkcjonalności Serwisu
 
-1. **Strona Główna**:
+1. **Strona Główna (`/`)**:
    - Prezentacja korzyści i rozwiązań codziennych problemów stołówki szkolnej.
-   - Liczniki aktywnych placówek oraz rozliczonych posiłków.
-   - Sekcja z opiniami i referencjami ze szkół.
-   - Akordeon najczęściej zadawanych pytań (FAQ).
-   - Bezpieczny formularz kontaktowy zintegrowany z bazą danych i powiadomieniami SMTP.
-   - Modal pobierania najnowszej wersji instalatora Windows (`.exe`).
+   - Sekcja najczęściej zadawanych pytań (FAQ).
+   - Bezpieczny formularz kontaktowy zintegrowany z bazą SQLite i powiadomieniami SMTP.
+   - Modal pobierania najnowszej wersji instalatora Windows (`.exe`) z przekierowaniem na GitHub Releases i licznikiem pobrań.
 
-2. **Interaktywny Podręcznik Użytkownika ("Jak to działa")**:
-   - 10 szczegółowych rozdziałów z rzeczywistymi zrzutami ekranu z aplikacji.
-   - Boczny spis treści z szybką nawigacją i płynnym przewijaniem.
-   - Możliwość pobrania przykładowego wzoru pliku Excel do importu uczniów (`wzor_importu_uczniow.xlsx`).
-   - Dedykowane sekcje pytań i odpowiedzi dla każdego etapu pracy z programem.
+2. **Dokumentacja / Podręcznik Użytkownika (`/podrecznik`)**:
+   - **11 szczegółowych rozdziałów** napisanych prostym językiem dokumentacji, wzbogaconych o tabele, ramki wskazówek/ostrzeżeń, instrukcje krok po kroku, FAQ oraz zrzuty ekranu z podglądem pełnoekranowym (Lightbox) — w tym opis Edytora szablonów e-mail, 13 znaczników automatycznych z podpowiedziami `Tab`, wielu adresów e-mail (`;`), kopii zapasowych SQLite, lokalizacji `%USERPROFILE%\Dinner_App\` oraz szyfrowania haseł Windows DPAPI.
+   - **3-kolumnowy układ dokumentacji**: lewy spis rozdziałów z pełnotekstową wyszukiwarką (i skrótami wprost do znalezionych sekcji), środkowa treść oraz prawy przyklejony pasek **„Zawartość”** (ze wciętymi podsekcjami i podświetlaniem aktywnej sekcji podczas przewijania).
+   - **Gotowa instrukcja dla asystentów AI (`Dinner_App_Dokumentacja.md`)**: w górnej belce Podręcznika dostępny jest przycisk pobrania pełnej dokumentacji w jednym pliku `.md` oraz przycisk kopiowania całej treści do schowka jednym kliknięciem (gotowe do wklejenia w ChatGPT, Gemini, Claude czy Copilot).
+   - Interaktywny moduł wzoru arkusza Excel (15 kolumn A–O) z pobieraniem `wzor_importu_uczniow.xlsx` i kopiowaniem nagłówków.
 
-3. **Zakładka "Zostaw opinię"**:
-   - Bezpośrednio osadzone formularze Google Forms wewnątrz strony:
-     - **Formularz 1: Ogólna opinia o aplikacji** (~3 min).
-     - **Formularz 2: Opinia o konkretnej funkcji / Zgłoszenie ulepszenia** (~2 min).
-   - Interaktywny boks bezpośredniego kontaktu z funkcją szybkiego kopiowania adresu e-mail (`ewidencja.obiadow@gmail.com`) do schowka.
+3. **Zakładka „Zostaw opinię” (`/opinia`)**:
+   - Osadzone formularze Google Forms wewnątrz strony (ogólna opinia o aplikacji oraz zgłaszanie ulepszeń).
+   - Jasny boks bezpośredniego kontaktu z funkcją szybkiego kopiowania adresu e-mail (`ewidencja.obiadow@gmail.com`) do schowka.
 
-4. **Powiadomienia E-mail (SMTP)**:
-   - Asynchroniczna wysyłka eleganckich powiadomień HTML/tekstowych na skrzynkę e-mail po nadesłaniu zapytania z formularza kontaktowego.
+4. **Polityka prywatności (`/polityka-prywatnosci`)**:
+   - Dedykowana podstrona dostępna pod bezpośrednim adresem URL (wymagana do publikacji w **Microsoft Store** i przejrzysta pod kątem **RODO** dla placówek oświatowych).
+   - Obejmuje pełne 8 sekcji: dane kontaktowe, brak zbierania danych/telemetrii/reklam, zakres danych lokalnych, przechowywanie i szyfrowanie Windows DPAPI, opcjonalne połączenia sieciowe (SMTP/IMAP, Microsoft Graph API, PostgreSQL, Outlook), RODO i ochronę danych dzieci, kontrolę nad danymi i ich usuwanie oraz zasady aktualizacji dokumentu.
+
+5. **Powiadomienia E-mail (SMTP)**:
+   - Asynchroniczna wysyłka powiadomień e-mail po nadesłaniu zapytania z formularza kontaktowego.
 
 ---
 
@@ -35,51 +38,58 @@ Nowoczesna, przejrzysta i intuicyjna strona internetowa promująca aplikację de
 
 - **Frontend**:
   - React 18 (JSX) + Vite 6
-  - Tailwind CSS + niestandardowa paleta barw (Brand Color `#4F46E5`)
-  - Lucide React (nowoczesny zestaw ikon wektorowych)
+  - Tailwind CSS 3 + niestandardowa paleta barw (`school` `#4F46E5`)
+  - Lucide React (ikony wektorowe)
+  - Bezpośredni routing ścieżek SPA (`/`, `/podrecznik`, `/opinia`, `/polityka-prywatnosci`) z obsługą historii przeglądarki
 - **Backend**:
-  - Python 3.9+ / FastAPI
-  - Uvicorn (serwer ASGI)
-  - Pydantic v2 (walidacja typów i danych wejściowych)
-  - SQLite (lokalna, bezobsługowa baza danych zapytań kontaktowych)
-  - Smtplib (obsługa wysyłki poczty przez Gmail SMTP z SSL/TLS)
+  - Python 3.9+ / FastAPI + Uvicorn (ASGI)
+  - Pydantic v2 (walidacja danych)
+  - SQLite (lokalna baza zapytań kontaktowych i statystyk pobrań)
+  - Smtplib (wysyłka powiadomień przez Gmail SMTP z SSL/TLS)
+  - Obsługa konteneryzacji (`Dockerfile`)
 
 ```text
 Dinner_Web/
 ├── backend/
-│   ├── main.py              # Aplikacja FastAPI, routing, CORS, obsługa pobierania i zapytań
-│   ├── database.py          # Baza SQLite do zapisywania zapytań z formularza kontaktowego
-│   ├── mailer.py            # Moduł asynchronicznej wysyłki e-maili SMTP (Gmail)
-│   ├── models.py            # Modele Pydantic dla formularza, statystyk i FAQ
-│   ├── requirements.txt     # Wymagane pakiety Python (fastapi, uvicorn, pydantic)
-│   └── downloads/           # Katalog z instalatorem desktopowym .exe
+│   ├── main.py                      # Aplikacja FastAPI, routing API + SPA, metadane aplikacji
+│   ├── database.py                  # Baza SQLite (zapytania kontaktowe, statystyki pobrań)
+│   ├── mailer.py                    # Asynchroniczna wysyłka powiadomień e-mail (SMTP)
+│   ├── models.py                    # Modele Pydantic dla formularza, statystyk i FAQ
+│   ├── requirements.txt             # Zależności Pythona
+│   ├── routers/
+│   │   └── downloads.py             # Pobieranie instalatora (GitHub Releases + licznik pobrań)
+│   └── downloads/                   # Opcjonalny katalog dla lokalnego fallbacku instalatora .exe
 ├── frontend/
 │   ├── public/
-│   │   ├── app_icon.png     # Oficjalne logo aplikacji
-│   │   ├── favicon.ico      # Ikona karty przeglądarki
-│   │   ├── favicon.png      # Ikona PNG favicon
-│   │   ├── wzor_importu_uczniow.xlsx # Wzór pliku importu uczniów
-│   │   └── screenshots/     # Zrzuty ekranu z programu do podręcznika
+│   │   ├── app_icon.png             # Oficjalne logo aplikacji
+│   │   ├── favicon.ico / .png       # Ikony karty przeglądarki
+│   │   ├── Dinner_App_Dokumentacja.md # Pełna dokumentacja w 1 pliku .md (dla czatów AI)
+│   │   ├── wzor_importu_uczniow.xlsx  # Wzór arkusza Excel do importu uczniów
+│   │   └── screenshots/             # Zrzuty ekranu z programu do podręcznika
 │   ├── src/
 │   │   ├── components/
-│   │   │   ├── Navbar.jsx           # Górny pasek nawigacji i wybór stron
-│   │   │   ├── SecondaryNav.jsx     # Pasek podrzędny (szybkie przewijanie)
+│   │   │   ├── Navbar.jsx           # Górny pasek nawigacji (4 zakładki + Pobierz)
+│   │   │   ├── SecondaryNav.jsx     # Pasek podrzędny na Stronie Głównej
 │   │   │   ├── Hero.jsx             # Sekcja powitalna z makietą aplikacji
-│   │   │   ├── ProblemsSolutions.jsx # Zestawienie korzyści i problemów
-│   │   │   ├── ManualGuide.jsx      # Interaktywny podręcznik z rozdziałami
+│   │   │   ├── ProblemsSolutions.jsx # Zestawienie korzyści i rozwiązań
+│   │   │   ├── ManualGuide.jsx      # 3-kolumnowy podręcznik + pasek „Zawartość” + eksport dla AI
 │   │   │   ├── FeedbackPage.jsx     # Zakładka opinii z osadzonymi formularzami Google
+│   │   │   ├── PrivacyPolicyPage.jsx # Polityka prywatności (Microsoft Store / RODO)
 │   │   │   ├── SocialProof.jsx      # Statystyki i opinie szkół
 │   │   │   ├── FaqSection.jsx       # Sekcja najczęstszych pytań (FAQ)
 │   │   │   ├── ContactSection.jsx   # Formularz kontaktowy z walidacją
-│   │   │   ├── DownloadModal.jsx    # Modal z instrukcją pobierania
-│   │   │   └── Footer.jsx           # Stopka serwisu
-│   │   ├── App.jsx          # Główny stan aplikacji i routing zakładek
-│   │   ├── index.css        # Style Tailwind i animacje
-│   │   └── main.jsx         # Punkt startowy aplikacji React
-│   ├── package.json         # Zależności npm
-│   ├── tailwind.config.js   # Konfiguracja kolorów i motywu Tailwind
-│   └── vite.config.js       # Konfiguracja Vite oraz proxy do portu 8000
-├── run_dev.ps1              # Automatyczny skrypt uruchamiający oba serwery w PowerShell
+│   │   │   ├── DownloadModal.jsx    # Modal z instrukcją pobierania i instalacji
+│   │   │   └── Footer.jsx           # Stopka serwisu (z linkiem do Polityki prywatności)
+│   │   ├── data/
+│   │   │   └── manualChapters.js    # Treść 11 rozdziałów podręcznika (Markdown + FAQ + kroki)
+│   │   ├── App.jsx                  # Główny stan aplikacji i routing URL
+│   │   ├── index.css                # Style Tailwind
+│   │   └── main.jsx                 # Punkt startowy aplikacji React
+│   ├── package.json                 # Zależności npm
+│   ├── tailwind.config.js           # Konfiguracja kolorów i motywu Tailwind
+│   └── vite.config.js               # Konfiguracja Vite oraz proxy `/api` → port 8000
+├── Dockerfile                       # Obraz produkcyjny (build frontendu + serwer FastAPI)
+├── run_dev.ps1                      # Skrypt uruchamiający oba serwery lokalnie w PowerShell
 └── README.md
 ```
 
@@ -94,7 +104,7 @@ W głównym katalogu projektu uruchom jedno polecenie:
 ```
 
 Skrypt automatycznie wystartuje:
-1. **Backend FastAPI**: [http://localhost:8000](http://localhost:8000) (Dokumentacja Swagger: [http://localhost:8000/docs](http://localhost:8000/docs))
+1. **Backend FastAPI**: [http://localhost:8000](http://localhost:8000) (Swagger: [http://localhost:8000/docs](http://localhost:8000/docs))
 2. **Frontend React (Vite)**: [http://localhost:5173](http://localhost:5173)
 
 ---
@@ -112,7 +122,12 @@ Skrypt automatycznie wystartuje:
 cd frontend
 npm run dev
 ```
-Otwórz w przeglądarce adres: **`http://localhost:5173`**.
+
+### 3. Build produkcyjny Frontendu
+```powershell
+cd frontend
+npm run build
+```
 
 ---
 
@@ -120,9 +135,9 @@ Otwórz w przeglądarce adres: **`http://localhost:5173`**.
 
 Aplikacja domyślnie wysyła powiadomienia na adres **`ewidencja.obiadow@gmail.com`**.
 
-Aby włączyć rzeczywistą wysyłkę e-maili przez serwer Google SMTP:
+Aby włączyć wysyłkę e-maili przez Google SMTP:
 1. Włącz weryfikację dwuetapową na koncie Google.
-2. Wygeneruj **Hasło do aplikacji** (16-znakowy ciąg) w ustawieniach konta Google (`Bezpieczeństwo` -> `Hasła do aplikacji`).
+2. Wygeneruj **Hasło do aplikacji** (16-znakowy ciąg) w ustawieniach konta Google (`Bezpieczeństwo` → `Hasła do aplikacji`).
 3. Ustaw zmienne środowiskowe przed uruchomieniem backendu:
 
 ```powershell
@@ -131,7 +146,7 @@ $env:SMTP_PASSWORD = "twoje_16_znakowe_haslo"
 $env:ADMIN_EMAIL = "ewidencja.obiadow@gmail.com"
 ```
 
-*Jeśli hasło nie zostanie ustawione, zapytania kontaktowe i tak zostaną bezpiecznie zapisane w lokalnej bazie SQLite, a błąd SMTP zostanie bezpiecznie pominięty.*
+*Jeśli hasło nie zostanie ustawione, zapytania kontaktowe i tak są bezpiecznie zapisywane w lokalnej bazie SQLite.*
 
 ---
 
@@ -145,12 +160,14 @@ $env:ADMIN_EMAIL = "ewidencja.obiadow@gmail.com"
 | `GET` | `/api/manual` | Zwraca strukturę kroków podręcznika. |
 | `POST` | `/api/contact` | Przyjmuje zgłoszenie z formularza, zapisuje w SQLite i wysyła e-mail SMTP. |
 | `GET` | `/api/contact/messages` | Zwraca listę zapisanych wiadomości od placówek. |
-| `GET` | `/api/download/latest` | Bezpiecznie serwuje najnowszy plik instalatora `.exe`. |
+| `GET` | `/api/download/latest` | Zlicza pobranie i przekierowuje na najnowszy instalator `.exe` (GitHub Releases). |
+| `GET` | `/api/download/stats` | Zwraca statystyki pobrań oraz aktywny adres wydania. |
 | `GET` | `/health` | Healthcheck statusu serwera backendowego. |
 
 ---
 
 ## 📄 Kontakt i Wsparcie
 
-- **E-mail**: [ewidencja.obiadow@gmail.com](mailto:ewidencja.obiadow@gmail.com)
-- **Oficjalna strona projektu**: [http://localhost:5173](http://localhost:5173)
+- **Oficjalna strona projektu:** [https://ewidencja-obiadow.pl](https://ewidencja-obiadow.pl)
+- **Polityka prywatności:** [https://ewidencja-obiadow.pl/polityka-prywatnosci](https://ewidencja-obiadow.pl/polityka-prywatnosci)
+- **E-mail:** [ewidencja.obiadow@gmail.com](mailto:ewidencja.obiadow@gmail.com)

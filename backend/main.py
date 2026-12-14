@@ -5,7 +5,7 @@ import os
 from contextlib import asynccontextmanager
 
 try:
-    from backend.database import init_db, save_contact_message, get_all_messages
+    from backend.database import init_db, save_contact_message
     from backend.models import (
         ContactRequest,
         ContactResponse,
@@ -15,7 +15,7 @@ try:
     from backend.routers.downloads import router as downloads_router
     from backend.mailer import send_contact_notification
 except ImportError:
-    from database import init_db, save_contact_message, get_all_messages
+    from database import init_db, save_contact_message
     from models import (
         ContactRequest,
         ContactResponse,
@@ -64,7 +64,7 @@ if os.path.exists(STATIC_DIR):
 
 APP_METADATA = {
     "app_name": "Ewidencja Obiadów Szkolnych",
-    "version": "7.3",
+    "version": "8.7",
     "release_date": "22 września 2026",
     "file_size_mb": 71.3,
     "os_requirement": "Windows 10 / Windows 11 (64-bit)",
@@ -202,11 +202,6 @@ def submit_contact_form(payload: ContactRequest, background_tasks: BackgroundTas
             detail=f"Wystąpił błąd podczas zapisywania wiadomości: {str(e)}"
         )
 
-
-@app.get("/api/contact/messages")
-def list_contact_messages():
-    messages = get_all_messages()
-    return {"count": len(messages), "messages": messages}
 
 # Dołączenie modułu pobierania (GitHub Releases / analityka)
 app.include_router(downloads_router)
