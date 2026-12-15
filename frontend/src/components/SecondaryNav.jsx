@@ -54,27 +54,25 @@ export default function SecondaryNav({ activeTab }) {
   if (!visible || activeTab !== 'home') return null;
 
   return (
-    <div className="sticky top-[72px] z-30 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-xs transition-all duration-300 animate-fadeIn">
-      <div className="max-w-5xl mx-auto px-4 flex justify-center py-2 sm:py-2.5">
-        {/* Wyśrodkowana nawigacja podrzędna spójna z jasnym motywem serwisu */}
-        <div className="p-1 bg-slate-100/90 rounded-full border border-slate-200/80 inline-flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar scroll-smooth">
-          {homeItems.map((item) => {
-            const isActive = activeSection === item.id;
-            return (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className={`px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-150 cursor-pointer ${
-                  isActive
-                    ? 'bg-school-600 text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/70'
-                }`}
-              >
-                {item.label}
-              </button>
-            );
-          })}
-        </div>
+    <div className="fixed top-[84px] left-0 right-0 z-30 pointer-events-none px-4 flex justify-center transition-all duration-300 animate-fadeIn">
+      {/* Czyste, pływające okienko nawigacji podrzędnej bez białego paska dokoła */}
+      <div className="pointer-events-auto p-1.5 bg-white/95 backdrop-blur-md rounded-full border border-slate-200/90 shadow-card inline-flex items-center gap-1 sm:gap-1.5 max-w-full overflow-x-auto no-scrollbar scroll-smooth">
+        {homeItems.map((item) => {
+          const isActive = activeSection === item.id;
+          return (
+            <button
+              key={item.id}
+              onClick={() => scrollToSection(item.id)}
+              className={`px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-150 cursor-pointer ${
+                isActive
+                  ? 'bg-school-600 text-white shadow-sm'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+              }`}
+            >
+              {item.label}
+            </button>
+          );
+        })}
       </div>
     </div>
   );

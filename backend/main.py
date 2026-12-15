@@ -66,7 +66,7 @@ APP_METADATA = {
     "app_name": "Ewidencja Obiadów Szkolnych",
     "version": "8.7",
     "release_date": "22 września 2026",
-    "file_size_mb": 71.3,
+    "file_size_mb": 54.5,
     "os_requirement": "Windows 10 / Windows 11 (64-bit)",
     "download_filename": "Dinner_App_Instalator.exe"
 }

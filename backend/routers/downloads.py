@@ -14,7 +14,7 @@ router = APIRouter(prefix="/api/download", tags=["downloads"])
 
 # Domyślny adres pobierania instalatora z GitHub Releases
 # Format GitHuba: https://github.com/{USER}/{REPO}/releases/latest/download/{FILENAME}
-DEFAULT_DOWNLOAD_FILENAME = "Dinner_App_Instalator.exe"
+DEFAULT_DOWNLOAD_FILENAME = "Dinner_App_Instalator_v8.7.0.exe"
 DEFAULT_GITHUB_RELEASE_URL = (
     f"https://github.com/Faworek9/Dinner_Web/releases/latest/download/{DEFAULT_DOWNLOAD_FILENAME}"
 )

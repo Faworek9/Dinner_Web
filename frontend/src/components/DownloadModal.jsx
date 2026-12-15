@@ -7,7 +7,7 @@ export default function DownloadModal({ isOpen, onClose, appInfo }) {
   const info = appInfo || {
     app_name: "Ewidencja Obiadów Szkolnych",
     version: "8.7",
-    file_size_mb: 71.3,
+    file_size_mb: 54.5,
     os_requirement: "Windows 10 / Windows 11",
     download_filename: "Dinner_App_Instalator.exe"
   };

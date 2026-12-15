@@ -39,7 +39,7 @@ export default function Footer({ onOpenManual, onOpenFeedback, onOpenPrivacy, on
               </li>
               <li>
                 <button onClick={onOpenManual} className="hover:text-white transition-colors text-left">
-                  Podręcznik (Jak to działa)
+                  Podręcznik
                 </button>
               </li>
               <li>

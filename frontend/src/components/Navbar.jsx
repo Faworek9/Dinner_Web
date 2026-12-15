@@ -62,9 +62,7 @@ export default function Navbar({ onDownloadClick, activeTab, setActiveTab }) {
                 }`}
               >
                 <BookOpen className="w-4 h-4 text-school-500 shrink-0" />
-                <span>
-                  Podręcznik<span className="hidden xl:inline"> (Jak to działa)</span>
-                </span>
+                <span>Podręcznik</span>
                 {activeTab === 'manual' && (
                   <span className="absolute bottom-0 left-0 right-0 h-1 bg-school-600 rounded-t-full"></span>
                 )}
@@ -159,7 +157,7 @@ export default function Navbar({ onDownloadClick, activeTab, setActiveTab }) {
           >
             <span className="flex items-center gap-2">
               <BookOpen className="w-4 h-4 text-school-600" />
-              Podręcznik (Jak to działa)
+              Podręcznik
             </span>
             {activeTab === 'manual' && <span className="text-xs bg-school-600 text-white px-2 py-0.5 rounded-full">Aktywna</span>}
           </button>
